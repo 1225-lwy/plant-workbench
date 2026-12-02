@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><style id="html-spec-visibility">[hidden]:not([hidden="until-found"]){display:none!important}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="养花工作台">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light">
+<title>我的赛博养花工作台 · 八模块</title>
+<style data-html-spec-runtime="base">
+:where(.hs-page){margin:0;background:var(--bg,Canvas);color:var(--text,CanvasText);font:inherit;font-family:var(--font,inherit)}:where(body.hs-page){font:16px/1.65 var(--font,system-ui,sans-serif)}
+:where(.hs-page *){box-sizing:border-box}:where(.hs-page main){min-width:0}:where(.hs-page h1,.hs-page h2,.hs-page h3){font-family:var(--heading-font,inherit);line-height:1.3}:where(.hs-page small){font-size:13px}:where(.hs-page figure){margin:0}:where(.hs-page img){max-width:100%;height:auto}:where(.hs-page [hidden]){display:none!important}
+:where(.hs-page :focus-visible){outline:3px solid var(--accent,currentColor);outline-offset:3px}:where(.hs-page input,.hs-page select,.hs-page button){max-width:100%;min-height:44px;border:1px solid var(--border,#aaa);background:var(--surface,transparent);color:inherit;font:inherit;padding:8px 10px}:where(.hs-page button){cursor:pointer}:where(.hs-page label){display:grid;gap:4px}:where(.hs-page button[data-primary]){background:var(--primary,#222);border-color:var(--primary,#222);color:var(--on-primary,#fff)}
+:where(.hs-actions){display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:14px}:where(.hs-actions label){flex:1 1 140px;min-width:0;font-size:13px}:where(.hs-actions button){flex:0 0 auto;font-size:14px}
+:where(.hs-actions:not(:has(label))){align-items:stretch}:where(.hs-actions:not(:has(label))>button){align-self:stretch}
+:where(.hs-controls){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));align-items:end;gap:12px}:where(.hs-controls>label,.hs-controls>.field){display:grid;align-content:start;gap:4px;min-width:0;font-size:13px}:where(.hs-controls input:not([type=checkbox]),.hs-controls select){width:100%;line-height:1.35}:where(.hs-controls label:has(input[type=checkbox])){display:flex;align-items:center;gap:6px;min-height:44px}:where(.hs-controls input[type=checkbox]){min-height:0;width:18px;height:18px;padding:0}
+.hs-controls>:is(.hs-actions,.hs-buttons){margin:0}
+:where(.hs-buttons){display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}:where(.hs-buttons>button,.hs-buttons>a){flex:1 1 110px;display:flex;align-items:center;justify-content:center;align-self:stretch;line-height:1.35;text-align:center;min-height:44px}
+@media(max-width:600px){:where(.hs-controls>label:has(input[type=search]),.hs-controls>.field:has(input[type=search])){grid-column:1/-1}}
+:where(.hs-metrics){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:0;margin:16px 0;border-block:1px solid var(--border,#ccc)}:where(.hs-metrics>div){min-width:0;padding:12px}:where(.hs-metrics dt){font-size:13px;color:var(--muted,inherit)}:where(.hs-metrics dd){margin:5px 0 0;font-size:27px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}:where(.hs-metrics dd small){font-size:13px;font-weight:400;margin-inline-start:4px}:where(.hs-metrics>div>small){display:block;margin-top:5px}
+:where(.hs-panel){padding:16px;border:1px solid var(--border,#ccc);background:var(--surface,transparent)}:where(.hs-scroll){max-width:100%;overflow:auto}:where(.hs-page table){width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}:where(.hs-page caption){text-align:left;font-weight:600;padding:0 0 9px}:where(.hs-page th,.hs-page td){padding:9px 12px;border-bottom:1px solid var(--border,#ccc);text-align:left;white-space:nowrap;vertical-align:middle}
+:where(.hs-prose p,.hs-prose ul,.hs-prose ol){max-inline-size:var(--measure,70ch)}:where(.hs-prose p){margin-block:0 1.1em}:where(.hs-prose h2){margin-block:1.8em .65em}:where(.hs-prose h3){margin-block:1.3em .5em}
+.hs-panel.hs-prose{inline-size:100%;max-inline-size:none;max-width:none}
+:where(.hs-workbench){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}:where(.hs-workbench>*){min-width:0}:where(.hs-workbench>form){grid-row:span 2}:where(.hs-workbench>.hs-summary){grid-column:2}:where(.hs-summary){padding:16px;border-block:2px solid var(--primary,currentColor);font-variant-numeric:tabular-nums}:where(.hs-summary [data-key-result]){display:block;font-size:28px;font-weight:700;line-height:1.15;margin-block:6px}
+@media(max-width:600px){:where(.hs-metrics>div){padding:10px}:where(.hs-metrics dd){font-size:24px}:where(.hs-panel){padding:13px}}
+@media(max-width:700px){:where(.hs-workbench){grid-template-columns:minmax(0,1fr)}:where(.hs-workbench>form){grid-row:auto;order:1}:where(.hs-workbench>.hs-summary){grid-column:1;order:0}:where(.hs-workbench>:not(form,.hs-summary)){order:2}}
+@media print{:where(.hs-actions){display:none}:where(.hs-scroll){overflow:visible}:where(.hs-panel){break-inside:avoid}}
+
+</style>
+<style>
+:root{
+  --bg:#F6F1E6; --surface:#FFFDF8; --surface-2:#FBF6EA;
+  --text:#33382B; --muted:#6C6C57; --faint:#8B8A73;
+  --primary:#4F6A49; --primary-2:#6E8B67; --primary-soft:#E6EDDD; --primary-line:#BCCDAB;
+  --accent:#B2925F; --accent-soft:#F3E8D4;
+  --border:#E2D8C3; --border-strong:#CFC2A6;
+  --warn:#A0573A; --warn-soft:#F7E5DA; --watch:#8A6A2F; --watch-soft:#FAEFDD;
+  --shadow:0 1px 2px rgba(84,74,50,.05), 0 10px 26px -18px rgba(84,74,50,.45);
+  --font:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong",serif;
+}
+body.hs-page{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;
+  background-image:radial-gradient(rgba(150,135,105,.14) 1px, transparent 1px);background-size:20px 20px;background-attachment:fixed;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:600;letter-spacing:.01em;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit}
+.shell{max-width:1280px;margin:0 auto;padding:0 28px 80px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- top ---------- */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:28px 0 16px}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.brand-mark{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--primary-soft);border:1px solid #CFDCC0;display:grid;place-items:center;color:var(--primary-2)}
+.brand-mark svg{width:25px;height:25px}
+h1{font-size:26px;line-height:1.25}
+.sub{margin-top:5px;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.top-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.top-date{text-align:right;font-family:var(--serif);font-size:12.5px;color:var(--muted);white-space:nowrap;margin-right:4px}
+.top-date b{display:block;font-size:14px;color:var(--text);font-weight:600}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13.5px;line-height:1.2;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.btn:hover{border-color:var(--primary-2);color:var(--primary)}
+.btn svg{width:14px;height:14px;flex:0 0 auto}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#FFFDF8}
+.btn-primary:hover{background:#3F583A;border-color:#3F583A;color:#FFFDF8}
+.btn-sm{min-height:32px;padding:0 12px;font-size:12.5px}
+.btn-ghost{background:transparent}
+.btn-danger{border-color:#E0BCA9;color:var(--warn);background:#FDF4EF}
+.btn-danger:hover{background:var(--warn);border-color:var(--warn);color:#FFFDF8}
+.btn-block{width:100%}
+.link-btn{background:none;border:0;padding:0;color:var(--primary);font-size:13px;cursor:pointer;text-decoration:underline;text-decoration-color:#C3D2B4;text-underline-offset:3px}
+.link-btn:hover{color:#3F583A}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--muted);font-size:17px;line-height:1;padding:0}
+.icon-btn:hover{border-color:var(--primary-2);color:var(--primary)}
+.icon-btn svg{width:14px;height:14px}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:40;display:flex;gap:4px;overflow-x:auto;padding:9px 0;background:linear-gradient(var(--bg) 72%,rgba(246,241,230,.86));border-bottom:1px solid var(--border);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:13.5px;cursor:pointer;transition:all .16s;white-space:nowrap}
+.tab:hover{color:var(--primary);background:var(--surface)}
+.tab.is-active{background:var(--primary);border-color:var(--primary);color:#FFFDF8;font-weight:500}
+.tab .n{display:inline-block;margin-left:5px;font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+
+/* ---------- view ---------- */
+.view{display:none;padding-top:22px}
+.view.is-active{display:block}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.view-head h2{font-size:21px}
+.view-head p{font-size:12.5px;color:var(--muted);margin-top:5px;max-width:640px;line-height:1.6}
+.view-head .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- panel / blocks ---------- */
+.panel{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.panel-pad{padding:16px 18px}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px 0}
+.panel-head h2{font-size:16.5px}
+.panel-head .hint{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.block{margin-top:24px}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.block-head h2{font-size:18px;display:flex;align-items:baseline;gap:9px}
+.block-head h2 small{font-family:var(--font);font-size:12px;color:var(--muted);font-weight:400}
+.muted{color:var(--muted)}
+.tiny{font-size:11.5px;color:var(--faint)}
+
+/* ---------- home ---------- */
+.home-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.todo-list{list-style:none;margin:8px 0 0;padding:0 18px 6px}
+.todo{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--border)}
+.todo:first-child{border-top:0}
+.todo-check{flex:0 0 auto;width:20px;height:20px;min-height:0;margin:1px 0 0;accent-color:var(--primary);cursor:pointer}
+.todo-main{min-width:0;flex:1 1 auto}
+.todo-title{font-size:14px;line-height:1.4}
+.todo-title b{font-family:var(--serif);font-weight:600}
+.todo-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.todo-act{flex:0 0 auto;display:flex;gap:6px}
+.todo-foot{padding:10px 18px 14px;border-top:1px dashed var(--border)}
+.overview{padding:16px 18px}
+.ov-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dotted var(--border)}
+.ov-row:last-child{border-bottom:0}
+.ov-row span{font-size:12.5px;color:var(--muted)}
+.ov-row b{font-family:var(--serif);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;align-items:start}
+
+/* ---------- plant cards ---------- */
+.plant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
+.plant-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.plant-card:hover{transform:translateY(-2px);border-color:#C8D4B8}
+.plant-media{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;padding:0;border:0;background:var(--primary-soft);color:var(--primary-2);cursor:pointer;overflow:hidden}
+.plant-media img{width:100%;height:100%;object-fit:cover;display:block}
+.plant-media svg{width:50%;height:50%}
+.plant-media .ph-tag{position:absolute;right:8px;bottom:8px;font-size:10.5px;color:#5C6B50;background:rgba(255,253,248,.88);border:1px solid #DDE5D2;border-radius:99px;padding:1px 8px}
+.plant-body{padding:12px 14px 13px;display:grid;gap:5px;flex:1 1 auto;align-content:start}
+.plant-body h3{font-size:15.5px;line-height:1.35}
+.plant-body h3 button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.plant-body h3 button:hover{color:var(--primary);text-decoration:underline;text-decoration-color:#C3D2B4;text-underline-offset:3px}
+.plant-latin{font-family:var(--serif);font-style:italic;font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plant-meta{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plant-state{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.dot-i{width:7px;height:7px;border-radius:50%;background:var(--primary-2);flex:0 0 auto}
+.dot-i.due{background:var(--accent)}
+.dot-i.late{background:var(--warn)}
+.dot-i.watch{background:var(--watch)}
+.plant-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 13px;margin-top:auto}
+
+/* ---------- chips / filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:12.5px;cursor:pointer;transition:all .16s;white-space:nowrap}
+.chip:hover{border-color:var(--primary-2);color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary-line);color:#3C5436;font-weight:600}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box svg{position:absolute;left:10px;width:14px;height:14px;color:var(--muted);pointer-events:none}
+.search{width:190px;min-height:34px;padding:0 12px 0 31px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-size:12.5px;color:var(--text)}
+.search:focus{outline:2px solid var(--primary-2);outline-offset:1px}
+select.sel{min-height:34px;padding:0 28px 0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-size:12.5px;color:var(--text);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236C6C57' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+
+/* ---------- tags ---------- */
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:1.7;padding:1px 8px;border-radius:99px;background:var(--surface-2);border:1px solid #E8DFCB;color:var(--muted);white-space:nowrap}
+.tag.ok{background:var(--primary-soft);border-color:#CFDCC0;color:#3C5436}
+.tag.watch{background:var(--watch-soft);border-color:#E9D3AE;color:var(--watch)}
+.tag.late{background:var(--warn-soft);border-color:#E3C3B1;color:var(--warn)}
+.tag.feed{background:#F5EEDC;border-color:#E5D6B4;color:#7A5C24}
+
+/* ---------- list rows ---------- */
+.row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--border)}
+.row:last-child{border-bottom:0}
+.row-main{min-width:0;flex:1 1 auto}
+.row-title{font-size:14px;line-height:1.45}
+.row-title b{font-family:var(--serif);font-weight:600}
+.row-sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.row-acts{flex:0 0 auto;display:flex;gap:6px;align-items:center}
+
+/* ---------- empty ---------- */
+.empty{padding:34px 20px;text-align:center;border:1px dashed var(--border-strong);border-radius:14px;color:var(--muted);font-size:13.5px;line-height:1.8;background:rgba(255,253,248,.55)}
+.empty .btn{margin-top:12px}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;list-style:none;margin:4px 0 0 7px;padding-left:22px;border-left:1px solid var(--border-strong)}
+.timeline>li{list-style:none}
+.tl{position:relative;padding-bottom:20px}
+.tl:last-child{padding-bottom:4px}
+.tl::before{content:"";position:absolute;left:-27px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:1.5px solid var(--primary-2)}
+.tl.feed::before{border-color:var(--accent)}
+.tl.growth::before{border-color:#7FA36F;background:#7FA36F}
+.tl-date{font-size:11px;color:var(--muted);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.tl-body{display:flex;gap:12px;margin-top:5px;align-items:flex-start}
+.tl-text{min-width:0;flex:1 1 auto}
+.tl-title{font-size:14px;line-height:1.45}
+.tl-title b{font-family:var(--serif);font-weight:600}
+.tl-note{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.6}
+.tl-thumb{flex:0 0 auto;width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--border);background:var(--primary-soft)}
+
+/* ---------- calendar ---------- */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 8px}
+.cal-head h3{font-size:16px;font-variant-numeric:tabular-nums}
+.cal-nav{display:flex;gap:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:0 14px 14px}
+.cal-dow{text-align:center;font-size:11px;color:var(--muted);padding:4px 0}
+.cal-cell{min-height:74px;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:5px 6px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .16s,background .16s}
+.cal-cell:hover{border-color:var(--primary-2)}
+.cal-cell.is-empty{background:transparent;border-color:transparent;cursor:default}
+.cal-cell.is-today{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.cal-cell.is-sel{background:var(--primary-soft);border-color:var(--primary-line)}
+.cal-d{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cal-cell.is-today .cal-d{color:var(--primary);font-weight:700}
+.cal-dots{display:flex;gap:3px;flex-wrap:wrap}
+.cal-dots i{width:6px;height:6px;border-radius:50%;display:block}
+.cal-count{font-size:10.5px;color:var(--faint);margin-top:auto}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:0 16px 14px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:7px;height:7px;border-radius:50%;display:block}
+.t-water{background:#6E8B67}.t-feed{background:#B2925F}.t-prune{background:#8B7BA6}.t-repot{background:#B5714F}.t-check{background:#7C9AA6}
+
+/* ---------- stats / report ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px}
+.stat{margin:0;border:1px solid var(--border);border-radius:14px;padding:14px 15px;background:var(--surface);box-shadow:var(--shadow)}
+.stat dt{font-size:12px;color:var(--muted)}
+.stat dd{margin:6px 0 0;font-family:var(--serif);font-size:28px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.stat dd small{font-family:var(--font);font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:158px;padding:8px 4px 0}
+.bar{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;min-width:0}
+.bar b{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar i{display:block;width:100%;max-width:44px;background:var(--primary-2);border-radius:6px 6px 0 0;min-height:3px;transition:height .3s}
+.bar span{font-size:10.5px;color:var(--faint);white-space:nowrap}
+.hbar{display:grid;grid-template-columns:64px minmax(0,1fr) 38px;gap:9px;align-items:center;font-size:12px;padding:5px 0}
+.hbar em{font-style:normal;color:var(--muted)}
+.hbar i{display:block;height:8px;border-radius:99px;background:var(--primary-2)}
+.hbar .track{background:#EDE6D4;border-radius:99px;overflow:hidden}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* ---------- data table ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th,.tbl td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl th{font-size:11.5px;color:var(--muted);font-weight:500}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+
+/* ---------- modal / drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(45,42,32,.32);backdrop-filter:blur(2px);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .22s,visibility 0s .22s;z-index:60}
+.scrim.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .22s,visibility 0s 0s}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(45,42,32,.3);backdrop-filter:blur(2px);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.modal.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .2s,visibility 0s 0s}
+.modal-card{width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 30px 80px -40px rgba(45,40,26,.7);transform:translateY(8px);transition:transform .24s}
+.modal.open .modal-card{transform:none}
+.modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--surface)}
+.modal-head h2{font-size:16px}
+.modal-body{padding:16px 18px 18px}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(452px,100%);background:var(--surface);z-index:61;transform:translateX(102%);visibility:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1),visibility 0s .3s;display:flex;flex-direction:column;box-shadow:-24px 0 60px -34px rgba(45,40,26,.6)}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.4,0,.2,1),visibility 0s 0s}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.drawer-head p{font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.drawer-body{overflow-y:auto;padding:18px 18px 40px;flex:1;overscroll-behavior:contain}
+
+/* ---------- forms ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{display:grid;gap:5px;font-size:11.5px;color:var(--muted)}
+.form-grid input,.form-grid select,.form-grid textarea{min-height:38px;border:1px solid var(--border);border-radius:9px;padding:0 10px;font:inherit;font-size:13px;background:var(--surface);color:var(--text);width:100%}
+.form-grid textarea{min-height:68px;padding:8px 10px;line-height:1.6;resize:vertical}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:2px solid var(--primary-2);outline-offset:1px;border-color:var(--primary-2)}
+.form-grid .req{color:var(--accent);font-weight:600}
+.form-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-strong)}
+.form-hint{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.form-err{font-size:12px;color:var(--warn);margin-top:8px}
+.photo-field{display:flex;gap:12px;align-items:center}
+.photo-preview{width:86px;height:86px;flex:0 0 auto;border-radius:12px;border:1px dashed var(--border-strong);display:grid;place-items:center;overflow:hidden;background:var(--surface-2);color:var(--faint);font-size:11px;text-align:center;line-height:1.4}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+.photo-tools{display:grid;gap:6px;font-size:11.5px;color:var(--muted)}
+.file-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);font-size:12.5px;cursor:pointer;width:max-content}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+
+/* ---------- plant profile ---------- */
+.pf-photo{width:100%;aspect-ratio:2.6/1;border-radius:12px;overflow:hidden;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary-2);margin-bottom:14px;position:relative}
+.pf-photo-hint{position:absolute;right:9px;bottom:8px;font-size:10.5px;color:#5C6B50;background:rgba(255,253,248,.88);border:1px solid #DDE5D2;border-radius:99px;padding:1px 8px}
+.pf-photo img{width:100%;height:100%;object-fit:cover}
+.pf-photo svg{width:26%;height:26%}
+.pf-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pf-title h2{font-size:22px;line-height:1.3}
+.pf-latin{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--faint);margin-top:3px}
+.pf-specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:14px 0 16px}
+.pf-specs div{background:var(--surface);padding:9px 11px}
+.pf-specs dt{font-size:11px;color:var(--muted)}
+.pf-specs dd{margin:3px 0 0;font-size:13px;font-variant-numeric:tabular-nums}
+.pf-sec{margin-bottom:20px}
+.pf-sec h3{font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-family:var(--font);font-weight:600;margin-bottom:9px;display:flex;justify-content:space-between;align-items:baseline}
+.pf-sec h3 span{font-weight:400;font-size:11px;letter-spacing:0}
+.pf-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pf-actions .btn{padding:0 4px;font-size:12px;min-height:36px}
+.pf-list{list-style:none;margin:0;padding:0}
+.pf-list li{display:flex;gap:9px;font-size:12px;padding:6px 0;border-bottom:1px dotted var(--border);line-height:1.6}
+.pf-list li:last-child{border-bottom:0}
+.pf-list .k{flex:0 0 54px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pf-list .v{min-width:0}
+.pf-note{width:100%;min-height:70px;border:1px solid var(--border);border-radius:10px;padding:9px 11px;font:inherit;font-size:12.5px;line-height:1.65;background:var(--surface-2);color:var(--text);resize:vertical}
+.pf-note:focus{outline:2px solid var(--primary-2);outline-offset:1px}
+.danger-zone{margin-top:22px;padding-top:14px;border-top:1px dashed var(--border-strong);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.danger-zone p{font-size:11px;color:var(--muted);line-height:1.6;max-width:64%}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:#3E5138;color:#F7F3E6;font-size:12.5px;padding:10px 18px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(40,45,30,.8);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:90;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+/* ---------- extra blocks ---------- */
+.row-list{list-style:none;margin:0;padding:0}
+.todo-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.pgroup{border-top:1px dashed var(--border);padding:10px 0 2px}
+.pgroup:first-child{border-top:0;padding-top:0}
+.pgroup-head{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:2px}
+.pgroup-head b{font-family:var(--serif);font-size:14.5px;font-weight:600}
+.month-label{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:15px;margin:22px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.month-label:first-child{margin-top:0}
+.month-label span{font-family:var(--font);font-size:11.5px;color:var(--muted)}
+.kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(266px,1fr));gap:14px}
+.kb-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.kb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.kb-head h3{font-size:16px}
+.kb-tools{display:flex;gap:4px}
+.kb-tools .icon-btn{width:26px;height:26px;font-size:13px}
+.kb-list{margin:0;display:grid;gap:7px}
+.kb-list div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;font-size:12px;line-height:1.65}
+.kb-list dt{color:var(--muted)}
+.kb-list dd{margin:0;color:var(--text)}
+.kb-tip{margin:11px -16px -15px;padding:9px 16px 12px;border-top:1px dashed var(--border);background:var(--surface-2);font-size:11.5px;color:#6B5A3C;border-radius:0 0 14px 14px;line-height:1.7}
+.issue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(298px,1fr));gap:14px}
+.issue-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.issue-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.issue-head h3{font-size:15.5px}
+.issue-meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.issue-desc{font-size:12.5px;line-height:1.7;margin-top:9px}
+.issue-block{margin-top:9px;font-size:12px;line-height:1.65}
+.issue-block span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.issue-foot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+.report-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:900px){.report-grid{grid-template-columns:1fr}.todo-wrap{grid-template-columns:1fr}}
+
+
+/* ---------- app shell ---------- */
+body.hs-page{-webkit-tap-highlight-color:transparent}
+.tabbar{display:none}
+.tabbar button{touch-action:manipulation}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.more-item{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-align:left;cursor:pointer;min-height:56px}
+.more-item:hover{border-color:var(--primary-2);background:var(--primary-soft)}
+.more-item svg{width:20px;height:20px;color:var(--primary-2);flex:0 0 auto}
+.more-item b{display:block;font-size:13.5px;font-weight:600;font-family:var(--serif)}
+.more-item small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.more-foot{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-strong);display:flex;gap:8px;flex-wrap:wrap}
+.install-note{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:12px}
+@media (max-width:760px){
+  .tabs{display:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,253,248,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:5px 6px calc(5px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}
+  .tabbar button{flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:2px;background:none;border:0;padding:5px 2px;min-height:50px;color:var(--muted);font-size:10.5px;border-radius:12px;line-height:1.2}
+  .tabbar button svg{width:21px;height:21px}
+  .tabbar button.is-active{color:var(--primary);background:var(--primary-soft)}
+  .shell{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  body.hs-page .top{padding:calc(14px + env(safe-area-inset-top)) 0 10px;align-items:center;flex-wrap:nowrap}
+  .top-date{display:none}
+  #btn-export{display:none}
+  body.hs-page .top-right{width:auto;margin-left:auto;gap:8px;flex:0 0 auto}
+  .brand{min-width:0}
+  #btn-add-plant{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;flex:0 0 auto}
+  #btn-add-plant .btn-label{display:none}
+  #btn-add-plant svg{width:20px;height:20px}
+  .brand-mark{width:40px;height:40px}
+  .brand-mark svg{width:22px;height:22px}
+  h1{font-size:19px}
+  .sub{font-size:11px;margin-top:3px}
+  .view{padding-top:16px}
+  .drawer{padding-bottom:env(safe-area-inset-bottom)}
+  .modal-card{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  #view-garden .view-head .acts{display:none}
+  .stats .stat:last-child:nth-child(odd){grid-column:1/-1}
+  .filters .search-box{width:100%;margin-left:0}
+  .filters .search{width:100%}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .home-top{grid-template-columns:1fr}
+  .cal-wrap{grid-template-columns:1fr}
+  .home-bottom{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .shell{padding:0 18px 64px}
+  h1{font-size:21px}
+  .top{flex-wrap:wrap;padding:22px 0 12px;gap:12px}
+  .top-right{width:100%;justify-content:space-between}
+  .top-date{text-align:left;margin-right:auto}
+  .view-head h2{font-size:19px}
+  .plant-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+  .plant-body{padding:10px 11px 11px}
+  .plant-body h3{font-size:14px}
+  .plant-foot{padding:0 11px 11px}
+  .cal-cell{min-height:58px;padding:4px}
+  .cal-dots i{width:5px;height:5px}
+  .cal-count{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .pf-actions{grid-template-columns:1fr 1fr}
+  .modal{align-items:end;padding:0}
+  .modal-card{max-height:94vh;width:100%;border-radius:20px 20px 0 0}
+  .modal-body{padding:14px 16px 18px}
+  .drawer{width:100%;height:92%;top:auto;bottom:0;transform:translateY(103%);border-radius:20px 20px 0 0}
+  .drawer-head{border-radius:20px 20px 0 0}
+  .search{width:100%}
+  .filters{gap:7px}
+  .home-bottom{gap:14px}
+}
+@media (max-width:420px){
+  .plant-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .plant-media{aspect-ratio:1/1}
+  .todo-act{flex-direction:column;width:88px}
+  .todo-act .btn{width:100%;padding:0 6px}
+  .tabs{gap:2px}
+  .tab{padding:0 11px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+</style>
+</head>
+<body class="hs-page">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="art-monstera" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 47v7"/><path d="M32 47C22 44 16 36 18 27 20 18 27 14 32 14s12 4 14 13c2 9-4 17-14 20Z"/><path d="M32 47V15"/><path d="M20 27l7 2M22 35l6 1M25 19l4 3M44 27l-7 2M42 35l-6 1M39 19l-4 3"/></g></symbol>
+  <symbol id="art-snake" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 53c-2-11-1-21 3-29 1-3 4-3 5 0 3 8 3 18 1 29Z"/><path d="M33 53c-2-14-1-26 2-34 1-3 4-3 5 0 3 10 3 22 0 34Z"/><path d="M41 53c-2-9-1-17 2-24 1-3 4-3 5 0 2 7 2 16 0 24Z"/><path d="M27.5 29h3M26.5 37h3.5M28 45h3M35.5 26h4M34.5 35h4.5M35.5 44h3.5M43 34h3.5M42 43h3"/></g></symbol>
+  <symbol id="art-fiddle" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 55V16"/><path d="M32 45c-8 0-13-5-13-10 0-4 4-6 8-4 3 1 5 6 5 14Z"/><path d="M32 37c8 0 13-5 13-10 0-4-4-6-8-4-3 1-5 6-5 14Z"/><path d="M32 27c-6 0-10-4-10-9 0-4 4-6 7-4 2 1 3 5 3 13Z"/><path d="M32 20c5-1 8-5 7-9-1-3-4-4-6-2-2 1-2 5-1 11Z"/></g></symbol>
+  <symbol id="art-airplant" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 50c-3-8-7-14-14-18"/><path d="M32 50c-2-10-4-20-6-28"/><path d="M32 50c0-11 0-21 0-31"/><path d="M32 50c2-10 4-20 6-28"/><path d="M32 50c3-8 7-14 14-18"/><path d="M32 50c-4-5-10-7-16-7"/><path d="M32 50c4-5 10-7 16-7"/><ellipse cx="32" cy="50" rx="6" ry="3.6"/></g></symbol>
+  <symbol id="art-succulent" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" transform="translate(32 34)"><ellipse cx="0" cy="-12" rx="4.6" ry="10.5"/><ellipse cx="0" cy="-12" rx="4.6" ry="10.5" transform="rotate(45)"/><ellipse cx="0" cy="-12" rx="4.6" ry="10.5" transform="rotate(90)"/><ellipse cx="0" cy="-12" rx="4.6" ry="10.5" transform="rotate(135)"/><ellipse cx="0" cy="-12" rx="4.6" ry="10.5" transform="rotate(180)"/><ellipse cx="0" cy="-12" rx="4.6" ry="10.5" transform="rotate(225)"/><ellipse cx="0" cy="-12" rx="4.6" ry="10.5" transform="rotate(270)"/><ellipse cx="0" cy="-12" rx="4.6" ry="10.5" transform="rotate(315)"/><ellipse cx="0" cy="0" rx="3.6" ry="4.6"/></g></symbol>
+  <symbol id="art-peace" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M31 55V34"/><path d="M31 52C24 44 18 38 16 30c7-1 13 5 15 22Z"/><path d="M31 52c7-8 13-14 15-22-7-1-13 5-15 22Z"/><path d="M31 34c4-2 6-6 6-10"/><path d="M39 25c6-7 15-6 17 0 2 6-6 10-12 7-3-1-5-4-5-7Z" fill="#FFFDF8"/><path d="M45 29v7"/></g></symbol>
+  <symbol id="art-mint" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 55V18"/><path d="M32 44c-8 0-13-4-13-9 0-4 5-6 9-3 3 2 4 6 4 12Z"/><path d="M32 36c8 0 13-4 13-9 0-4-5-6-9-3-3 2-4 6-4 12Z"/><path d="M32 30c-6 0-10-3-10-7 0-3 4-5 7-2 2 1 3 5 3 9Z"/><path d="M32 23c6 0 10-3 10-7 0-3-4-5-7-2-2 1-3 5-3 9Z"/><path d="M32 18v-4"/></g></symbol>
+  <symbol id="art-sprig" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 55V16"/><path d="M32 46c-7-1-11-5-11-10 5-1 10 2 11 10Z"/><path d="M32 38c7-1 11-5 11-10-5-1-10 2-11 10Z"/><path d="M32 29c-6-1-9-4-9-9 4-1 8 2 9 9Z"/><path d="M32 22c6-1 9-4 9-9-4-1-8 2-9 9Z"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 19c3-4 6-7 10-9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V8M6 13l6-6 6 6M5 4h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17L12 4.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.2M12 17.2v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19v-7M10 19V6M16 19v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.5 19.5h19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 7.5l2 2" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6l1.5-2h5L16 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span>
+      <div>
+        <h1>我的赛博养花工作台</h1>
+        <p class="sub" id="sub-line">7 盆植物 · 4 个角落 · 一花一档</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <p class="top-date"><b id="stamp-date">2026 年 12 月 1 日</b><span id="stamp-week">周二</span></p>
+      <button class="btn" id="btn-export"><svg aria-hidden="true"><use href="#i-down"/></svg>导出</button>
+      <button class="btn btn-primary" id="btn-add-plant"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="btn-label">添加植物</span></button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="group" aria-label="模块导航">
+    <button class="tab is-active" data-nav="home">首页</button>
+    <button class="tab" data-nav="garden">植物花园<span class="n" id="tab-n-garden">7</span></button>
+    <button class="tab" data-nav="todo">今日待办<span class="n" id="tab-n-todo">3</span></button>
+    <button class="tab" data-nav="health">健康观察</button>
+    <button class="tab" data-nav="diary">成长日记</button>
+    <button class="tab" data-nav="calendar">养护日历</button>
+    <button class="tab" data-nav="issues">问题记录</button>
+    <button class="tab" data-nav="knowledge">养护知识卡</button>
+    <button class="tab" data-nav="report">养花报告</button>
+  </div>
+
+  <main id="main">
+    <noscript><p class="empty" style="margin:16px 0">首页内容可以直接阅读；待办勾选、记录保存、日历和报告需要启用 JavaScript 才能使用。</p></noscript>
+    <noscript><p class="empty" style="margin:16px 0">首页内容可以直接阅读；待办勾选、记录保存、日历和报告需要启用 JavaScript 才能使用。</p></noscript>
+    <section class="view is-active" id="view-home" data-view="home"><div class="home-top"><section class="panel" data-primary-task=""><div class="panel-head"><h2>今日待办</h2><span class="hint">12 月 1 日 · 3 项</span></div><ul class="todo-list"><li class="todo"><input class="todo-check" type="checkbox" data-task="auto-p2" aria-label="完成 琴叶榕 的检查土壤"><div class="todo-main"><p class="todo-title"><b>琴叶榕</b> · 检查土壤</p><p class="todo-sub">每 5 天提醒 · 逾期 1 天 · 阳台</p></div><div class="todo-act"><button class="btn btn-sm" data-postpone="p2">土还湿</button><button class="btn btn-sm btn-primary" data-done="auto-p2">浇了水</button></div></li><li class="todo"><input class="todo-check" type="checkbox" data-task="auto-p7" aria-label="完成 薄荷 的检查土壤"><div class="todo-main"><p class="todo-title"><b>薄荷</b> · 检查土壤</p><p class="todo-sub">每 2 天提醒 · 今天 · 书桌</p></div><div class="todo-act"><button class="btn btn-sm" data-postpone="p7">土还湿</button><button class="btn btn-sm btn-primary" data-done="auto-p7">浇了水</button></div></li><li class="todo"><input class="todo-check" type="checkbox" data-task="t1" aria-label="完成 白掌 的施肥"><div class="todo-main"><p class="todo-title"><b>白掌</b> · 施肥</p><p class="todo-sub">计划 12/01 · 客厅</p></div><div class="todo-act"><button class="btn btn-sm btn-primary" data-done="t1">完成</button></div></li></ul><div class="todo-foot"><button class="link-btn" data-nav="todo">查看全部待办 →</button></div></section><section class="panel overview"><div class="panel-head"><h2>近 30 天</h2><span class="hint">来自你的记录</span></div><div class="panel-pad" style="padding-top:6px"><div class="ov-row"><span>养护次数</span><b>51</b></div><div class="ov-row"><span>成长记录</span><b>7</b></div><div class="ov-row"><span>需关注植物</span><b>2</b></div><div class="ov-row"><span>待处理问题</span><b>2</b></div></div></section></div><div class="block"><div class="block-head"><h2>我的植物 <small>7 盆 · 4 个角落</small></h2><button class="link-btn" data-nav="garden">全部植物 →</button></div><div class="plant-grid"><article class="plant-card" data-id="p1"><button class="plant-media" data-open="p1" aria-label="查看 龟背竹 的档案"><svg aria-hidden="true"><use href="#art-monstera"></use></svg><span class="ph-tag">未上传照片</span></button><div class="plant-body"><h3><button data-open="p1">龟背竹</button></h3><p class="plant-latin">Monstera deliciosa</p><p class="plant-meta">客厅 · 东窗散射光</p><p class="plant-state"><i class="dot-i ok"></i>3 天后检查</p></div><div class="plant-foot"><span class="tiny">入坑 2025-04-12</span><button class="btn btn-sm" data-water="p1">浇水</button></div></article><article class="plant-card" data-id="p2"><button class="plant-media" data-open="p2" aria-label="查看 琴叶榕 的档案"><svg aria-hidden="true"><use href="#art-fiddle"></use></svg><span class="ph-tag">未上传照片</span></button><div class="plant-body"><h3><button data-open="p2">琴叶榕</button></h3><p class="plant-latin">Ficus lyrata</p><p class="plant-meta">阳台 · 明亮散射</p><p class="plant-state"><i class="dot-i late"></i>逾期 1 天 <span class="tag watch">留意</span></p></div><div class="plant-foot"><span class="tiny">入坑 2025-09-03</span><button class="btn btn-sm" data-water="p2">浇水</button></div></article><article class="plant-card" data-id="p3"><button class="plant-media" data-open="p3" aria-label="查看 虎皮兰 的档案"><svg aria-hidden="true"><use href="#art-snake"></use></svg><span class="ph-tag">未上传照片</span></button><div class="plant-body"><h3><button data-open="p3">虎皮兰</button></h3><p class="plant-latin">Sansevieria trifasciata</p><p class="plant-meta">卧室 · 耐阴</p><p class="plant-state"><i class="dot-i ok"></i>7 天后检查</p></div><div class="plant-foot"><span class="tiny">入坑 2024-11-20</span><button class="btn btn-sm" data-water="p3">浇水</button></div></article><article class="plant-card" data-id="p4"><button class="plant-media" data-open="p4" aria-label="查看 空气凤梨 的档案"><svg aria-hidden="true"><use href="#art-airplant"></use></svg><span class="ph-tag">未上传照片</span></button><div class="plant-body"><h3><button data-open="p4">空气凤梨</button></h3><p class="plant-latin">Tillandsia ionantha</p><p class="plant-meta">书桌 · 明亮散射</p><p class="plant-state"><i class="dot-i ok"></i>2 天后检查</p></div><div class="plant-foot"><span class="tiny">入坑 2026-03-08</span><button class="btn btn-sm" data-water="p4">浇水</button></div></article><article class="plant-card" data-id="p5"><button class="plant-media" data-open="p5" aria-label="查看 多肉·静夜 的档案"><svg aria-hidden="true"><use href="#art-succulent"></use></svg><span class="ph-tag">未上传照片</span></button><div class="plant-body"><h3><button data-open="p5">多肉·静夜</button></h3><p class="plant-latin">Echeveria derenbergii</p><p class="plant-meta">阳台 · 全日照</p><p class="plant-state"><i class="dot-i ok"></i>2 天后检查 <span class="tag watch">留意</span></p></div><div class="plant-foot"><span class="tiny">入坑 2025-06-15</span><button class="btn btn-sm" data-water="p5">浇水</button></div></article><article class="plant-card" data-id="p6"><button class="plant-media" data-open="p6" aria-label="查看 白掌 的档案"><svg aria-hidden="true"><use href="#art-peace"></use></svg><span class="ph-tag">未上传照片</span></button><div class="plant-body"><h3><button data-open="p6">白掌</button></h3><p class="plant-latin">Spathiphyllum wallisii</p><p class="plant-meta">客厅 · 半阴</p><p class="plant-state"><i class="dot-i ok"></i>3 天后检查</p></div><div class="plant-foot"><span class="tiny">入坑 2025-12-01</span><button class="btn btn-sm" data-water="p6">浇水</button></div></article><article class="plant-card" data-id="p7"><button class="plant-media" data-open="p7" aria-label="查看 薄荷 的档案"><svg aria-hidden="true"><use href="#art-mint"></use></svg><span class="ph-tag">未上传照片</span></button><div class="plant-body"><h3><button data-open="p7">薄荷</button></h3><p class="plant-latin">Mentha spicata</p><p class="plant-meta">书桌 · 明亮散射</p><p class="plant-state"><i class="dot-i due"></i>今天检查土壤</p></div><div class="plant-foot"><span class="tiny">入坑 2026-05-02</span><button class="btn btn-sm" data-water="p7">浇水</button></div></article></div></div><div class="home-bottom"><section class="panel"><div class="panel-head"><h2>需关注</h2><span class="hint">按最近一次观察</span></div><div class="panel-pad" style="padding-top:4px"><ul class="row-list"><li class="row"><div class="row-main"><p class="row-title"><b>琴叶榕</b> <span class="tag watch">留意</span></p><p class="row-sub">11/28 观察 · 叶色偏黄 / 长势平稳 / 土壤适中 · 靠窗一侧叶尖发黄，已挪离风口</p></div><div class="row-acts"><button class="btn btn-sm" data-open="p2">档案</button></div></li><li class="row"><div class="row-main"><p class="row-title"><b>多肉·静夜</b> <span class="tag watch">留意</span></p><p class="row-sub">11/26 观察 · 叶色翠绿 / 长势徒长 / 土壤偏干 · 茎节拉长、叶间距变大，需要补光</p></div><div class="row-acts"><button class="btn btn-sm" data-open="p5">档案</button></div></li></ul></div></section><section class="panel"><div class="panel-head"><h2>近期成长</h2><span class="hint">最近 4 条</span></div><div class="panel-pad" style="padding-top:10px"><ol class="timeline"><li class="tl growth"><p class="tl-date">11/24 · 龟背竹</p><div class="tl-body"><div class="tl-text"><p class="tl-title">新叶 · 64 cm · 6 片叶</p><p class="tl-note">第 6 片新叶完全开背</p></div></div></li><li class="tl growth"><p class="tl-date">11/22 · 白掌</p><div class="tl-body"><div class="tl-text"><p class="tl-title">开花 · 32 cm · 8 片叶</p><p class="tl-note">开了一朵，白得发亮</p></div></div></li><li class="tl growth"><p class="tl-date">11/20 · 薄荷</p><div class="tl-body"><div class="tl-text"><p class="tl-title">修剪后 · 25 cm</p><p class="tl-note">掐顶后侧枝变多</p></div></div></li><li class="tl growth"><p class="tl-date">11/15 · 琴叶榕</p><div class="tl-body"><div class="tl-text"><p class="tl-title">新芽 · 88 cm · 10 片叶</p><p class="tl-note">顶端冒了两个芽点</p></div></div></li></ol></div></section></div></section>
+
+    <section class="view" id="view-garden" data-view="garden">
+      <div class="view-head">
+        <div><h2>植物花园</h2><p>一花一档：照片、品种、摆放位置和购入日期都在这里。点卡片进入档案，可以记录健康、成长和问题。</p></div>
+        <div class="acts"><button class="btn btn-primary" data-add="plant"><svg aria-hidden="true"><use href="#i-plus"/></svg>添加植物</button></div>
+      </div>
+      <div class="filters" id="garden-filters"></div>
+      <div id="garden-body"></div>
+    </section>
+
+    <section class="view" id="view-todo" data-view="todo">
+      <div class="view-head">
+        <div><h2>今日待办</h2><p>浇水提醒以「检查土壤」为准：手指插进土里 3cm，干了再浇。施肥、修剪、换盆可以自己排期。</p></div>
+        <div class="acts"><button class="btn btn-primary" data-add="task"><svg aria-hidden="true"><use href="#i-plus"/></svg>新建任务</button></div>
+      </div>
+      <div id="todo-body"></div>
+    </section>
+
+    <section class="view" id="view-health" data-view="health">
+      <div class="view-head">
+        <div><h2>健康观察</h2><p>状态只来自你每次的观察记录，不做自动检测。叶色、长势、土壤干湿和虫害一起看，更容易判断问题。</p></div>
+        <div class="acts"><button class="btn btn-primary" data-add="health"><svg aria-hidden="true"><use href="#i-plus"/></svg>记录观察</button></div>
+      </div>
+      <div class="filters" id="health-filters"></div>
+      <div id="health-body"></div>
+    </section>
+
+    <section class="view" id="view-diary" data-view="diary">
+      <div class="view-head">
+        <div><h2>成长日记</h2><p>新芽、开花、株高变化，配一张照片就是一条记录，按时间轴往回看很清楚。</p></div>
+        <div class="acts"><button class="btn btn-primary" data-add="growth"><svg aria-hidden="true"><use href="#i-plus"/></svg>写一条</button></div>
+      </div>
+      <div class="filters" id="diary-filters"></div>
+      <div id="diary-body"></div>
+    </section>
+
+    <section class="view" id="view-calendar" data-view="calendar">
+      <div class="view-head">
+        <div><h2>养护日历</h2><p>浇水、施肥、修剪、换盆的历史按天排布，点某一天看当天做了什么。</p></div>
+        <div class="acts"><button class="btn" data-add="log"><svg aria-hidden="true"><use href="#i-plus"/></svg>补记一条</button></div>
+      </div>
+      <div class="filters" id="calendar-filters"></div>
+      <div class="cal-wrap" id="calendar-body"></div>
+    </section>
+
+    <section class="view" id="view-issues" data-view="issues">
+      <div class="view-head">
+        <div><h2>问题记录</h2><p>黄叶、掉叶、虫害这类异常单独登记，写清处理措施和结果，下次遇到能直接翻。</p></div>
+        <div class="acts"><button class="btn btn-primary" data-add="problem"><svg aria-hidden="true"><use href="#i-plus"/></svg>登记问题</button></div>
+      </div>
+      <div class="filters" id="issues-filters"></div>
+      <div id="issues-body"></div>
+    </section>
+
+    <section class="view" id="view-knowledge" data-view="knowledge">
+      <div class="view-head">
+        <div><h2>养护知识卡</h2><p>把每个品种的光照、土壤和季节注意事项记下来，换季前翻一遍。</p></div>
+        <div class="acts"><button class="btn btn-primary" data-add="knowledge"><svg aria-hidden="true"><use href="#i-plus"/></svg>新建知识卡</button></div>
+      </div>
+      <div class="filters" id="knowledge-filters"></div>
+      <div id="knowledge-body"></div>
+    </section>
+
+    <section class="view" id="view-report" data-view="report">
+      <div class="view-head">
+        <div><h2>养花报告</h2><p>统计只基于你自己的记录：植物数量、养护次数、成长变化和待处理问题。</p></div>
+        <div class="acts"><button class="btn" id="btn-import">导入备份</button><button class="btn" id="btn-export-2"><svg aria-hidden="true"><use href="#i-down"/></svg>导出数据</button><input type="file" id="import-file" accept="application/json" aria-label="选择备份文件" hidden></div>
+      </div>
+      <div id="report-body"></div>
+    </section>
+  </main>
+</div>
+
+<div class="tabbar" id="tabbar" role="group" aria-label="主导航">
+  <button data-nav="home" class="is-active"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</button>
+  <button data-nav="garden"><svg aria-hidden="true"><use href="#i-leaf"/></svg>花园</button>
+  <button data-nav="todo"><svg aria-hidden="true"><use href="#i-check"/></svg>待办</button>
+  <button data-nav="calendar"><svg aria-hidden="true"><use href="#i-cal"/></svg>日历</button>
+  <button data-more="1"><svg aria-hidden="true"><use href="#i-more"/></svg>更多</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="植物档案" aria-hidden="true">
+  <div class="drawer-head"><p>植物档案</p><button class="icon-btn" id="close-drawer" aria-label="关闭档案">×</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modal-title">标题</h2><button class="icon-btn" id="close-modal" aria-label="关闭">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="seed-data">{"version":2,"plants":[{"id":"p1","name":"龟背竹","latin":"Monstera deliciosa","room":"客厅","light":"东窗散射光","pot":"陶盆 18cm","interval":7,"acquired":"2025-04-12","lastWater":"2026-11-27","lastFeed":"2026-11-10","lastRepot":"2026-10-18","lastPrune":"2026-11-05","photo":null,"note":"新叶开背很好，每周转盆 90° 让受光均匀。"},{"id":"p2","name":"琴叶榕","latin":"Ficus lyrata","room":"阳台","light":"明亮散射","pot":"陶盆 22cm","interval":5,"acquired":"2025-09-03","lastWater":"2026-11-25","lastFeed":"2026-11-08","lastRepot":"","lastPrune":"2026-10-25","photo":null,"note":"靠窗一侧叶片偏黄，已挪离风口，观察两周。"},{"id":"p3","name":"虎皮兰","latin":"Sansevieria trifasciata","room":"卧室","light":"耐阴","pot":"陶盆 15cm","interval":14,"acquired":"2024-11-20","lastWater":"2026-11-24","lastFeed":"2026-10-28","lastRepot":"2026-09-20","lastPrune":"","photo":null,"note":"冬季基本断水，一个月一次即可，宁干勿湿。"},{"id":"p4","name":"空气凤梨","latin":"Tillandsia ionantha","room":"书桌","light":"明亮散射","pot":"玻璃皿","interval":3,"acquired":"2026-03-08","lastWater":"2026-11-30","lastFeed":"2026-11-15","lastRepot":"","lastPrune":"","photo":null,"note":"每周泡水一次 20 分钟，平时喷雾保湿。"},{"id":"p5","name":"多肉·静夜","latin":"Echeveria derenbergii","room":"阳台","light":"全日照","pot":"红陶 10cm","interval":12,"acquired":"2025-06-15","lastWater":"2026-11-21","lastFeed":"2026-10-30","lastRepot":"2026-10-12","lastPrune":"","photo":null,"note":"光照不足开始徒长，考虑补光灯或挪到南窗。"},{"id":"p6","name":"白掌","latin":"Spathiphyllum wallisii","room":"客厅","light":"半阴","pot":"陶盆 16cm","interval":6,"acquired":"2025-12-01","lastWater":"2026-11-28","lastFeed":"2026-11-12","lastRepot":"2026-08-30","lastPrune":"","photo":null,"note":"叶片下垂就是缺水信号，浇透后半天能回弹。"},{"id":"p7","name":"薄荷","latin":"Mentha spicata","room":"书桌","light":"明亮散射","pot":"陶盆 14cm","interval":2,"acquired":"2026-05-02","lastWater":"2026-11-29","lastFeed":"2026-11-18","lastRepot":"2026-09-05","lastPrune":"2026-11-20","photo":null,"note":"长得快，注意掐顶促分枝，水别断。"}],"logs":[{"id":"l01","date":"2026-11-30","plantId":"p4","type":"检查","note":"叶心无积水，状态正常"},{"id":"l02","date":"2026-11-30","plantId":"p4","type":"浇水","note":""},{"id":"l03","date":"2026-11-29","plantId":"p7","type":"浇水","note":""},{"id":"l04","date":"2026-11-28","plantId":"p6","type":"浇水","note":""},{"id":"l05","date":"2026-11-27","plantId":"p7","type":"浇水","note":""},{"id":"l06","date":"2026-11-27","plantId":"p4","type":"浇水","note":""},{"id":"l07","date":"2026-11-27","plantId":"p1","type":"浇水","note":""},{"id":"l08","date":"2026-11-25","plantId":"p2","type":"浇水","note":""},{"id":"l09","date":"2026-11-25","plantId":"p7","type":"浇水","note":""},{"id":"l10","date":"2026-11-24","plantId":"p4","type":"浇水","note":""},{"id":"l11","date":"2026-11-24","plantId":"p3","type":"浇水","note":""},{"id":"l12","date":"2026-11-23","plantId":"p7","type":"浇水","note":""},{"id":"l13","date":"2026-11-22","plantId":"p6","type":"浇水","note":""},{"id":"l14","date":"2026-11-21","plantId":"p7","type":"浇水","note":""},{"id":"l15","date":"2026-11-21","plantId":"p5","type":"浇水","note":""},{"id":"l16","date":"2026-11-21","plantId":"p4","type":"浇水","note":""},{"id":"l17","date":"2026-11-20","plantId":"p2","type":"浇水","note":""},{"id":"l18","date":"2026-11-20","plantId":"p7","type":"修剪","note":"掐顶，侧枝开始萌发"},{"id":"l19","date":"2026-11-20","plantId":"p1","type":"浇水","note":""},{"id":"l20","date":"2026-11-19","plantId":"p7","type":"浇水","note":""},{"id":"l21","date":"2026-11-18","plantId":"p7","type":"施肥","note":"通用液肥 1:1000"},{"id":"l22","date":"2026-11-18","plantId":"p4","type":"浇水","note":""},{"id":"l23","date":"2026-11-17","plantId":"p7","type":"浇水","note":""},{"id":"l24","date":"2026-11-16","plantId":"p6","type":"浇水","note":""},{"id":"l25","date":"2026-11-15","plantId":"p4","type":"施肥","note":"花多多 1 号 1:2000"},{"id":"l26","date":"2026-11-15","plantId":"p7","type":"浇水","note":""},{"id":"l27","date":"2026-11-15","plantId":"p4","type":"浇水","note":""},{"id":"l28","date":"2026-11-15","plantId":"p2","type":"浇水","note":""},{"id":"l29","date":"2026-11-13","plantId":"p7","type":"浇水","note":""},{"id":"l30","date":"2026-11-13","plantId":"p1","type":"浇水","note":""},{"id":"l31","date":"2026-11-12","plantId":"p6","type":"施肥","note":"观叶液肥"},{"id":"l32","date":"2026-11-12","plantId":"p4","type":"浇水","note":""},{"id":"l33","date":"2026-11-11","plantId":"p7","type":"浇水","note":""},{"id":"l34","date":"2026-11-10","plantId":"p1","type":"施肥","note":"缓释肥 5g 埋土"},{"id":"l35","date":"2026-11-10","plantId":"p6","type":"浇水","note":""},{"id":"l36","date":"2026-11-10","plantId":"p3","type":"浇水","note":""},{"id":"l37","date":"2026-11-10","plantId":"p2","type":"浇水","note":""},{"id":"l38","date":"2026-11-09","plantId":"p7","type":"浇水","note":""},{"id":"l39","date":"2026-11-09","plantId":"p5","type":"浇水","note":""},{"id":"l40","date":"2026-11-09","plantId":"p4","type":"浇水","note":""},{"id":"l41","date":"2026-11-08","plantId":"p2","type":"施肥","note":"观叶液肥 1:1000"},{"id":"l42","date":"2026-11-07","plantId":"p7","type":"浇水","note":""},{"id":"l43","date":"2026-11-06","plantId":"p1","type":"浇水","note":""},{"id":"l44","date":"2026-11-06","plantId":"p4","type":"浇水","note":""},{"id":"l45","date":"2026-11-05","plantId":"p1","type":"修剪","note":"剪掉两片老叶"},{"id":"l46","date":"2026-11-05","plantId":"p7","type":"浇水","note":""},{"id":"l47","date":"2026-11-05","plantId":"p2","type":"浇水","note":""},{"id":"l48","date":"2026-11-04","plantId":"p6","type":"浇水","note":""},{"id":"l49","date":"2026-11-03","plantId":"p7","type":"浇水","note":""},{"id":"l50","date":"2026-11-03","plantId":"p4","type":"浇水","note":""},{"id":"l51","date":"2026-11-01","plantId":"p7","type":"浇水","note":""},{"id":"l52","date":"2026-10-31","plantId":"p4","type":"浇水","note":""},{"id":"l53","date":"2026-10-31","plantId":"p2","type":"浇水","note":""},{"id":"l54","date":"2026-10-30","plantId":"p5","type":"施肥","note":"多肉专用肥少量"},{"id":"l55","date":"2026-10-30","plantId":"p7","type":"浇水","note":""},{"id":"l56","date":"2026-10-30","plantId":"p1","type":"浇水","note":""},{"id":"l57","date":"2026-10-29","plantId":"p6","type":"浇水","note":""},{"id":"l58","date":"2026-10-28","plantId":"p3","type":"施肥","note":"缓释肥 3g"},{"id":"l59","date":"2026-10-28","plantId":"p7","type":"浇水","note":""},{"id":"l60","date":"2026-10-28","plantId":"p5","type":"浇水","note":""},{"id":"l61","date":"2026-10-28","plantId":"p4","type":"浇水","note":""},{"id":"l62","date":"2026-10-27","plantId":"p3","type":"浇水","note":""},{"id":"l63","date":"2026-10-26","plantId":"p7","type":"浇水","note":""},{"id":"l64","date":"2026-10-26","plantId":"p2","type":"浇水","note":""},{"id":"l65","date":"2026-10-25","plantId":"p2","type":"修剪","note":"剪掉下部黄叶 3 片"},{"id":"l66","date":"2026-10-25","plantId":"p4","type":"浇水","note":""},{"id":"l67","date":"2026-10-24","plantId":"p7","type":"浇水","note":""},{"id":"l68","date":"2026-10-23","plantId":"p1","type":"浇水","note":""},{"id":"l69","date":"2026-10-23","plantId":"p6","type":"浇水","note":""},{"id":"l70","date":"2026-10-22","plantId":"p7","type":"浇水","note":""},{"id":"l71","date":"2026-10-22","plantId":"p4","type":"浇水","note":""},{"id":"l72","date":"2026-10-21","plantId":"p2","type":"浇水","note":""},{"id":"l73","date":"2026-10-20","plantId":"p7","type":"浇水","note":""},{"id":"l74","date":"2026-10-19","plantId":"p4","type":"浇水","note":""},{"id":"l75","date":"2026-10-18","plantId":"p1","type":"换盆","note":"换 18cm 陶盆，加了珍珠岩"},{"id":"l76","date":"2026-10-18","plantId":"p7","type":"浇水","note":""},{"id":"l77","date":"2026-10-17","plantId":"p6","type":"浇水","note":""},{"id":"l78","date":"2026-10-16","plantId":"p7","type":"浇水","note":""},{"id":"l79","date":"2026-10-16","plantId":"p1","type":"浇水","note":""},{"id":"l80","date":"2026-10-16","plantId":"p5","type":"浇水","note":""},{"id":"l81","date":"2026-10-16","plantId":"p4","type":"浇水","note":""},{"id":"l82","date":"2026-10-16","plantId":"p2","type":"浇水","note":""},{"id":"l83","date":"2026-10-14","plantId":"p7","type":"浇水","note":""},{"id":"l84","date":"2026-10-12","plantId":"p5","type":"换盆","note":"换红陶盆，颗粒土占比 60%"}],"tasks":[{"id":"t1","plantId":"p6","type":"施肥","due":"2026-12-01","note":"观叶液肥 1:1000","done":false},{"id":"t2","plantId":"p1","type":"施肥","due":"2026-12-02","note":"缓释肥 5g","done":false},{"id":"t3","plantId":"p7","type":"修剪","due":"2026-12-03","note":"再掐一次顶","done":false},{"id":"t4","plantId":"p3","type":"换盆","due":"2026-12-06","note":"换 17cm 陶盆","done":false}],"health":[{"id":"h1","plantId":"p2","date":"2026-11-28","color":"偏黄","vigor":"平稳","soil":"适中","pest":"无","level":"留意","note":"靠窗一侧叶尖发黄，已挪离风口"},{"id":"h2","plantId":"p5","date":"2026-11-26","color":"翠绿","vigor":"徒长","soil":"偏干","pest":"无","level":"留意","note":"茎节拉长、叶间距变大，需要补光"},{"id":"h3","plantId":"p1","date":"2026-11-24","color":"翠绿","vigor":"旺盛","soil":"适中","pest":"无","level":"正常","note":"新叶完全开背"},{"id":"h4","plantId":"p7","date":"2026-11-22","color":"翠绿","vigor":"旺盛","soil":"适中","pest":"无","level":"正常","note":"掐顶后侧芽明显"},{"id":"h5","plantId":"p6","date":"2026-11-20","color":"翠绿","vigor":"旺盛","soil":"偏湿","pest":"无","level":"正常","note":"刚浇过水，托盘已倒空"},{"id":"h6","plantId":"p4","date":"2026-11-19","color":"翠绿","vigor":"平稳","soil":"偏干","pest":"无","level":"正常","note":"空气凤梨不需土，喷雾后叶色发亮"},{"id":"h7","plantId":"p3","date":"2026-11-18","color":"发暗","vigor":"平稳","soil":"偏干","pest":"无","level":"正常","note":"冬季正常状态，叶面有灰已擦"}],"growth":[{"id":"g1","plantId":"p1","date":"2026-11-24","kind":"新叶","height":64,"leaves":6,"note":"第 6 片新叶完全开背","photo":null},{"id":"g2","plantId":"p6","date":"2026-11-22","kind":"开花","height":32,"leaves":8,"note":"开了一朵，白得发亮","photo":null},{"id":"g3","plantId":"p7","date":"2026-11-20","kind":"修剪后","height":25,"leaves":0,"note":"掐顶后侧枝变多","photo":null},{"id":"g4","plantId":"p2","date":"2026-11-15","kind":"新芽","height":88,"leaves":10,"note":"顶端冒了两个芽点","photo":null},{"id":"g5","plantId":"p5","date":"2026-11-01","kind":"常规","height":6,"leaves":12,"note":"叶间距变大，开始徒长","photo":null},{"id":"g6","plantId":"p1","date":"2026-10-20","kind":"常规","height":58,"leaves":5,"note":"","photo":null},{"id":"g7","plantId":"p2","date":"2026-10-15","kind":"常规","height":82,"leaves":9,"note":"","photo":null}],"problems":[{"id":"pr1","plantId":"p2","date":"2026-11-28","symptom":"黄叶","desc":"下部和靠窗一侧叶片发黄，叶尖干枯","action":"移到离窗 1m 处，浇水间隔从 5 天延长到 6 天","status":"处理中","result":""},{"id":"pr2","plantId":"p5","date":"2026-11-26","symptom":"徒长","desc":"茎节拉长，叶片稀疏变薄","action":"每天补光 2 小时，控水到 15 天一次","status":"处理中","result":""},{"id":"pr3","plantId":"p6","date":"2026-10-20","symptom":"萎蔫","desc":"叶片整体下垂，盆土干透","action":"浇透水并移到半阴处","status":"已解决","result":"半天后叶片恢复挺立"},{"id":"pr4","plantId":"p7","date":"2026-11-20","symptom":"其他","desc":"枝条过密，下部通风差","action":"掐顶并疏剪","status":"已解决","result":"侧枝萌发，株型变饱满"}],"knowledge":[{"id":"k1","plantId":"p1","title":"龟背竹","light":"明亮散射光，忌夏季正午直射","soil":"疏松透气：泥炭 5 + 珍珠岩 3 + 树皮 2","season":"冬季保持 15℃ 以上，浇水间隔拉长到 10 天左右","tip":"每周转盆 90°；气生根可引到水苔柱上，叶片会更大"},{"id":"k2","plantId":"p2","title":"琴叶榕","light":"每天 4 小时以上散射光，靠窗但避开穿堂风","soil":"微酸性、排水好，盆底垫陶粒","season":"冬季远离冷风口，低于 12℃ 停止施肥","tip":"忌频繁搬动；叶片积灰要用湿布顺着叶脉擦"},{"id":"k3","plantId":"p3","title":"虎皮兰","light":"耐阴也耐晒，光线越足斑纹越清晰","soil":"颗粒土为主，宁干勿湿","season":"冬季基本断水，一个月沿盆边给一次","tip":"浇水别浇进叶心，容易烂心"},{"id":"k4","plantId":"p5","title":"多肉·静夜","light":"全日照 4—6 小时，夏季遮阴","soil":"颗粒占比 60% 以上，红陶盆更透气","season":"夏季断水遮阴，冬季控水保温","tip":"徒长只能砍头重栽或补光，浇水救不回来"},{"id":"k5","plantId":"p6","title":"白掌","light":"半阴，明亮散射即可","soil":"保水又透气，可加少量椰糠","season":"冬季 12℃ 以上，远离暖气","tip":"叶片下垂是缺水信号，浇透后半天回弹；长期积水会烂根"},{"id":"k6","plantId":"p7","title":"薄荷","light":"明亮散射到半日照，光少会徒长","soil":"保水性强，普通营养土即可","season":"冬季地上部分会枯，根还活着，控水别扔","tip":"勤掐顶别让它开花，开花后香味变淡"},{"id":"k7","plantId":"p4","title":"空气凤梨","light":"明亮散射，避免暴晒","soil":"不需要土，靠叶面吸收水分","season":"冬季每周泡水一次，水温接近室温","tip":"泡完倒挂晾干，叶心积水容易烂"}]}</script>
+<script>
+(function(){
+  'use strict';
+  var KEY='cyber-plant-workbench-v2';
+  var $=function(s,r){ return (r||document).querySelector(s); };
+  var $$=function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var pad=function(n){ return n<10?'0'+n:''+n; };
+  var esc=function(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var todayDate=function(){ var n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); };
+  var isoOf=function(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+  var todayISO=function(){ return isoOf(todayDate()); };
+  var parseISO=function(s){ if(!s) return null; var a=String(s).split('-').map(Number); if(a.length<3||isNaN(a[0])) return null; return new Date(a[0],a[1]-1,a[2]); };
+  var addDays=function(s,n){ var d=parseISO(s); if(!d) return ''; d.setDate(d.getDate()+n); return isoOf(d); };
+  var daysBetween=function(a,b){ return Math.round((b-a)/864e5); };
+  var fmtMD=function(s){ var d=parseISO(s); return d?(d.getMonth()+1)+'/'+pad(d.getDate()):'—'; };
+  var fmtCN=function(s){ var d=parseISO(s); return d?(d.getMonth()+1)+' 月 '+d.getDate()+' 日':'—'; };
+  var WEEK=['周日','周一','周二','周三','周四','周五','周六'];
+  var uid=function(pre){ return (pre||'x')+Date.now().toString(36)+Math.random().toString(36).slice(2,5); };
+  var ART=[[/龟背竹|monstera/i,'monstera'],[/琴叶榕|ficus|榕/i,'fiddle'],[/虎皮兰|sansevieria|龙舌兰/i,'snake'],[/空气凤梨|tillandsia|凤梨/i,'airplant'],[/多肉|echeveria|石莲|景天|静夜/i,'succulent'],[/白掌|spathiphyllum|一帆风顺/i,'peace'],[/薄荷|mint|罗勒|迷迭香|香草/i,'mint']];
+  function artFor(name,latin){ var t=(name+' '+(latin||'')).toLowerCase(); for(var i=0;i<ART.length;i++){ if(ART[i][0].test(t)) return ART[i][1]; } return 'sprig'; }
+
+  /* ---------- state ---------- */
+  var state=null;
+  try{ var raw=localStorage.getItem(KEY); if(raw){ var s0=JSON.parse(raw); if(s0&&Array.isArray(s0.plants)) state=s0; } }catch(e){ state=null; }
+  if(!state){ state=JSON.parse($('#seed-data').textContent); }
+  ['plants','logs','tasks','health','growth','problems','knowledge'].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
+  state.plants.forEach(function(p){ if(!p.art) p.art=artFor(p.name,p.latin); });
+
+  var lastLog=(state.logs.slice().sort(function(a,b){ return b.date.localeCompare(a.date); })[0]||{}).date||todayISO();
+  var ui={ view:'home', room:'all', q:'', hPlant:'all', hLevel:'全部', dPlant:'all',
+           calMonth:lastLog.slice(0,7), calSel:lastLog, calPlant:'all', calType:'全部',
+           issueStatus:'全部', iPlant:'all', kbq:'', kbPlant:'all' };
+  var currentPlant=null, pendingPhoto=null, lastFocus=null, delTimer=null;
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch(e){ toast('本地存储空间不足，照片可能太多，请先导出备份'); }
+  }
+  function plantById(id){ for(var i=0;i<state.plants.length;i++){ if(state.plants[i].id===id) return state.plants[i]; } return null; }
+  function plantName(id){ var p=plantById(id); return p?p.name:'已删除植物'; }
+  function nextWaterOf(p){ return p.nextWater || addDays(p.lastWater, p.interval); }
+  function logCare(pid,type,note,date){ state.logs.unshift({ id:uid('l'), date:date||todayISO(), plantId:pid, type:type, note:note||'' }); }
+  function latestHealth(pid){
+    var list=state.health.filter(function(h){ return h.plantId===pid; }).sort(function(a,b){ return b.date.localeCompare(a.date); });
+    return list[0]||null;
+  }
+  function healthLevelOf(p){
+    var h=latestHealth(p.id);
+    return h?h.level:'未记录';
+  }
+
+  /* ---------- tasks ---------- */
+  function getTodayTasks(){
+    var out=[];
+    state.plants.forEach(function(p){
+      var due=nextWaterOf(p);
+      if(due<=todayISO()) out.push({ id:'auto-'+p.id, plantId:p.id, type:'浇水', due:due, auto:true, note:'' });
+    });
+    state.tasks.forEach(function(t){ if(!t.done && t.due<=todayISO()) out.push({ id:t.id, plantId:t.plantId, type:t.type, due:t.due, auto:false, note:t.note||'' }); });
+    return out.sort(function(a,b){ return a.due.localeCompare(b.due); });
+  }
+  function upcomingTasks(){
+    var out=[], end=addDays(todayISO(),7);
+    state.plants.forEach(function(p){
+      var due=nextWaterOf(p);
+      if(due>todayISO() && due<=end) out.push({ id:'auto-'+p.id, plantId:p.id, type:'浇水', due:due, auto:true, note:'' });
+    });
+    state.tasks.forEach(function(t){ if(!t.done && t.due>todayISO() && t.due<=end) out.push({ id:t.id, plantId:t.plantId, type:t.type, due:t.due, auto:false, note:t.note||'' }); });
+    return out.sort(function(a,b){ return a.due.localeCompare(b.due); });
+  }
+  function dueText(due){
+    var d=daysBetween(todayDate(), parseISO(due));
+    if(d<0) return '逾期 '+(-d)+' 天';
+    if(d===0) return '今天';
+    return d+' 天后';
+  }
+  function typeLabel(t){ return t==='浇水'?'检查土壤':t; }
+
+  function waterPlant(pid){
+    var p=plantById(pid); if(!p) return;
+    var d=todayISO();
+    p.lastWater=d; p.nextWater=addDays(d,p.interval);
+    logCare(pid,'浇水','');
+    save(); renderAll();
+    toast(p.name+' 已浇水 · 下次 '+fmtMD(p.nextWater)+' 检查');
+  }
+  function postponePlant(pid){
+    var p=plantById(pid); if(!p) return;
+    p.nextWater=addDays(todayISO(),2);
+    logCare(pid,'检查','土壤仍湿，2 天后再看');
+    save(); renderAll();
+    toast(p.name+'：土还湿，2 天后再检查');
+  }
+  function quickCare(pid,type){
+    var p=plantById(pid); if(!p) return;
+    var d=todayISO();
+    if(type==='施肥') p.lastFeed=d;
+    if(type==='修剪') p.lastPrune=d;
+    if(type==='换盆') p.lastRepot=d;
+    logCare(pid,type,'');
+    save(); renderAll(); if($('#drawer').classList.contains('open')) renderDrawer();
+    toast(p.name+' 已记录'+type);
+  }
+  function completeTask(id){
+    if(id.indexOf('auto-')===0){ waterPlant(id.slice(5)); return; }
+    var t=null;
+    for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===id) t=state.tasks[i]; }
+    if(!t) return;
+    t.done=true; t.doneAt=todayISO();
+    var p=plantById(t.plantId), d=todayISO();
+    if(p){
+      if(t.type==='施肥') p.lastFeed=d;
+      if(t.type==='修剪') p.lastPrune=d;
+      if(t.type==='换盆') p.lastRepot=d;
+    }
+    logCare(t.plantId, t.type, t.note||'');
+    save(); renderAll();
+    toast(plantName(t.plantId)+' 的'+t.type+'已完成');
+  }
+
+  /* ---------- shared bits ---------- */
+  function photoBlock(src){
+    return '<div class="full photo-field"><div class="photo-preview" id="photo-preview">'
+      +(src?'<img src="'+src+'" alt="已选照片">':'点右侧选择照片')
+      +'</div><div class="photo-tools">'
+      +'<label class="file-btn">选择照片<input type="file" accept="image/*" data-photo></label>'
+      +(src?'<button type="button" class="link-btn" data-photo-clear>移除照片</button>':'')
+      +'<span>自动压缩到 900px 以内</span></div></div>';
+  }
+  function plantOptions(sel){
+    return state.plants.map(function(p){ return '<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name)+'</option>'; }).join('');
+  }
+  function emptyBox(text,btn){
+    return '<div class="empty">'+text+(btn||'')+'</div>';
+  }
+
+  /* ---------- home ---------- */
+  function renderHome(){
+    var tasks=getTodayTasks();
+    var watch=state.plants.map(function(p){ return {p:p,h:latestHealth(p.id)}; }).filter(function(x){ return x.h && x.h.level!=='正常'; });
+    var growth=state.growth.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,4);
+    var since=addDays(todayISO(),-30);
+    var careCount=state.logs.filter(function(l){ return l.date>=since; }).length;
+    var openIssues=state.problems.filter(function(x){ return x.status==='处理中'; }).length;
+
+    var taskHTML=tasks.length?tasks.slice(0,4).map(function(t){
+      var p=plantById(t.plantId);
+      return '<li class="todo"><input class="todo-check" type="checkbox" data-task="'+t.id+'" aria-label="完成 '+esc(plantName(t.plantId))+' 的'+typeLabel(t.type)+'">'
+        +'<div class="todo-main"><p class="todo-title"><b>'+esc(plantName(t.plantId))+'</b> · '+typeLabel(t.type)+'</p>'
+        +'<p class="todo-sub">'+(t.auto?('每 '+p.interval+' 天提醒 · '+dueText(t.due)):('计划 '+fmtMD(t.due)))+(p?' · '+esc(p.room):'')+'</p></div>'
+        +'<div class="todo-act">'+(t.auto?'<button class="btn btn-sm" data-postpone="'+t.plantId+'">土还湿</button>':'')
+        +'<button class="btn btn-sm btn-primary" data-done="'+t.id+'">'+(t.auto?'浇了水':'完成')+'</button></div></li>';
+    }).join(''):'<li class="todo"><div class="todo-main"><p class="todo-title">今天没有到期的事</p><p class="todo-sub">可以翻翻叶背，看看有没有虫或灰尘。</p></div></li>';
+
+    var watchHTML=watch.length?watch.map(function(x){
+      var h=x.h;
+      return '<li class="row"><div class="row-main"><p class="row-title"><b>'+esc(x.p.name)+'</b> <span class="tag '+(h.level==='重点'?'late':'watch')+'">'+h.level+'</span></p>'
+        +'<p class="row-sub">'+fmtMD(h.date)+' 观察 · 叶色'+esc(h.color)+' / 长势'+esc(h.vigor)+' / 土壤'+esc(h.soil)+(h.note?' · '+esc(h.note):'')+'</p></div>'
+        +'<div class="row-acts"><button class="btn btn-sm" data-open="'+x.p.id+'">档案</button></div></li>';
+    }).join(''):'<li class="row"><div class="row-main"><p class="row-sub">最近没有标记为「留意」或「重点」的植物。</p></div></li>';
+
+    var growthHTML=growth.length?growth.map(function(g){
+      var p=plantById(g.plantId);
+      return '<li class="tl growth"><p class="tl-date">'+fmtMD(g.date)+' · '+esc(p?p.name:'')+'</p>'
+        +'<div class="tl-body"><div class="tl-text"><p class="tl-title">'+esc(g.kind)+(g.height?' · '+g.height+' cm':'')+(g.leaves?' · '+g.leaves+' 片叶':'')+'</p>'
+        +(g.note?'<p class="tl-note">'+esc(g.note)+'</p>':'')+'</div>'
+        +(g.photo?'<img class="tl-thumb" src="'+g.photo+'" alt="'+esc(g.kind)+'照片">':'')+'</div></li>';
+    }).join(''):'<li class="tl"><p class="tl-date">还没有成长记录</p><p class="tl-note">去「成长日记」写第一条，配张照片更好找。</p></li>';
+
+    $('#view-home').innerHTML=
+      '<div class="home-top">'
+      + '<section class="panel" data-primary-task><div class="panel-head"><h2>今日待办</h2><span class="hint">'+fmtCN(todayISO())+' · '+tasks.length+' 项</span></div>'
+      + '<ul class="todo-list">'+taskHTML+'</ul>'
+      + '<div class="todo-foot"><button class="link-btn" data-nav="todo">查看全部待办 →</button></div></section>'
+      + '<section class="panel overview"><div class="panel-head"><h2>近 30 天</h2><span class="hint">来自你的记录</span></div>'
+      + '<div class="panel-pad" style="padding-top:6px">'
+      + '<div class="ov-row"><span>养护次数</span><b>'+careCount+'</b></div>'
+      + '<div class="ov-row"><span>成长记录</span><b>'+state.growth.length+'</b></div>'
+      + '<div class="ov-row"><span>需关注植物</span><b>'+watch.length+'</b></div>'
+      + '<div class="ov-row"><span>待处理问题</span><b>'+openIssues+'</b></div>'
+      + '</div></section></div>'
+      + '<div class="block"><div class="block-head"><h2>我的植物 <small>'+state.plants.length+' 盆 · '+roomCount()+' 个角落</small></h2>'
+      + '<button class="link-btn" data-nav="garden">全部植物 →</button></div>'
+      + '<div class="plant-grid">'+state.plants.map(plantCard).join('')+'</div></div>'
+      + '<div class="home-bottom">'
+      + '<section class="panel"><div class="panel-head"><h2>需关注</h2><span class="hint">按最近一次观察</span></div><div class="panel-pad" style="padding-top:4px"><ul class="row-list">'+watchHTML+'</ul></div></section>'
+      + '<section class="panel"><div class="panel-head"><h2>近期成长</h2><span class="hint">最近 '+growth.length+' 条</span></div><div class="panel-pad" style="padding-top:10px"><ol class="timeline">'+growthHTML+'</ol></div></section>'
+      + '</div>';
+  }
+  function roomCount(){ var o={}; state.plants.forEach(function(p){ o[p.room]=1; }); return Object.keys(o).length; }
+
+  function plantCard(p){
+    var due=nextWaterOf(p), di=daysBetween(todayDate(), parseISO(due));
+    var h=latestHealth(p.id);
+    var cls=di<0?'late':(di===0?'due':'ok');
+    var txt=di<0?('逾期 '+(-di)+' 天'):(di===0?'今天检查土壤':(di+' 天后检查'));
+    return '<article class="plant-card" data-id="'+p.id+'">'
+      + '<button class="plant-media" data-open="'+p.id+'" aria-label="查看 '+esc(p.name)+' 的档案">'
+      + (p.photo?'<img src="'+p.photo+'" alt="'+esc(p.name)+'的照片">':'<svg aria-hidden="true"><use href="#art-'+p.art+'"/></svg>')
+      + (p.photo?'':'<span class="ph-tag">未上传照片</span>')+'</button>'
+      + '<div class="plant-body"><h3><button data-open="'+p.id+'">'+esc(p.name)+'</button></h3>'
+      + (p.latin?'<p class="plant-latin">'+esc(p.latin)+'</p>':'')
+      + '<p class="plant-meta">'+esc(p.room)+' · '+esc(p.light||'光照未记录')+'</p>'
+      + '<p class="plant-state"><i class="dot-i '+cls+'"></i>'+txt
+      + (h&&h.level!=='正常'?' <span class="tag '+(h.level==='重点'?'late':'watch')+'">'+h.level+'</span>':'')
+      + '</p></div>'
+      + '<div class="plant-foot"><span class="tiny">'+(p.acquired?'入坑 '+p.acquired:'')+'</span>'
+      + '<button class="btn btn-sm" data-water="'+p.id+'">浇水</button></div></article>';
+  }
+
+  /* ---------- garden ---------- */
+  function renderGarden(){
+    var rooms={}; state.plants.forEach(function(p){ rooms[p.room]=(rooms[p.room]||0)+1; });
+    var chips='<div class="chips"><button class="chip" data-room="all" aria-pressed="'+(ui.room==='all')+'">全部 '+state.plants.length+'</button>';
+    Object.keys(rooms).forEach(function(r){ chips+='<button class="chip" data-room="'+esc(r)+'" aria-pressed="'+(ui.room===r)+'">'+esc(r)+' '+rooms[r]+'</button>'; });
+    chips+='</div>';
+    $('#garden-filters').innerHTML=chips
+      + '<div class="search-box" style="margin-left:auto"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="search" id="garden-q" type="search" placeholder="搜植物名或品种" value="'+esc(ui.q)+'" aria-label="搜索植物"></div>';
+
+    renderGardenList();
+  }
+  function renderGardenList(){
+    var q=ui.q.trim().toLowerCase();
+    var list=state.plants.filter(function(p){
+      if(ui.room!=='all' && p.room!==ui.room) return false;
+      if(q && (p.name+' '+(p.latin||'')+' '+p.room).toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    if(!list.length){
+      $('#garden-body').innerHTML=emptyBox('没有符合条件的植物。','<br><button class="btn btn-sm" data-clear-garden>清除筛选</button>');
+      return;
+    }
+    $('#garden-body').innerHTML='<div class="plant-grid">'+list.map(plantCard).join('')+'</div>';
+  }
+
+  /* ---------- drawer ---------- */
+  function renderDrawer(){
+    var p=plantById(currentPlant); if(!p) return;
+    var due=nextWaterOf(p), di=daysBetween(todayDate(), parseISO(due));
+    var h=latestHealth(p.id);
+    var hs=state.health.filter(function(x){ return x.plantId===p.id; }).sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,3);
+    var gs=state.growth.filter(function(x){ return x.plantId===p.id; }).sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,3);
+    var ps=state.problems.filter(function(x){ return x.plantId===p.id; }).sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,3);
+    var ls=state.logs.filter(function(x){ return x.plantId===p.id; }).sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,6);
+    var cls=di<0?'late':(di===0?'due':'ok');
+
+    var html='<div class="pf-photo">'+(p.photo?'<img src="'+p.photo+'" alt="'+esc(p.name)+'">':'<svg aria-hidden="true"><use href="#art-'+p.art+'"/></svg><span class="pf-photo-hint">还没有照片</span>')+'</div>'
+      + '<div class="pf-title"><div><h2>'+esc(p.name)+'</h2>'+(p.latin?'<p class="pf-latin">'+esc(p.latin)+'</p>':'')+'</div>'
+      + '<button class="icon-btn" data-edit-plant="'+p.id+'" aria-label="编辑植物"><svg aria-hidden="true"><use href="#i-edit"/></svg></button></div>'
+      + '<dl class="pf-specs">'
+      + '<div><dt>摆放位置</dt><dd>'+esc(p.room)+'</dd></div>'
+      + '<div><dt>光照</dt><dd>'+esc(p.light||'未记录')+'</dd></div>'
+      + '<div><dt>盆器</dt><dd>'+esc(p.pot||'未记录')+'</dd></div>'
+      + '<div><dt>购入日期</dt><dd>'+(p.acquired||'未记录')+'</dd></div>'
+      + '<div><dt>浇水间隔</dt><dd>每 '+p.interval+' 天</dd></div>'
+      + '<div><dt>下次检查</dt><dd>'+fmtMD(due)+' <span class="tag '+cls+'">'+dueText(due)+'</span></dd></div>'
+      + '</dl>'
+      + '<div class="pf-sec"><h3>快捷记录</h3><div class="pf-actions">'
+      + '<button class="btn btn-primary" data-water="'+p.id+'">浇水</button>'
+      + '<button class="btn" data-quick="'+p.id+'" data-type="施肥">施肥</button>'
+      + '<button class="btn" data-quick="'+p.id+'" data-type="修剪">修剪</button>'
+      + '<button class="btn" data-quick="'+p.id+'" data-type="换盆">换盆</button>'
+      + '</div></div>'
+      + '<div class="pf-sec"><h3>健康观察 <span>最近 '+hs.length+' 次</span></h3><ul class="pf-list">'
+      + (hs.length?hs.map(function(x){ return '<li><span class="k">'+fmtMD(x.date)+'</span><span class="v">'+esc(x.color)+' · '+esc(x.vigor)+' · 土壤'+esc(x.soil)+' · 虫害'+esc(x.pest)+' <span class="tag '+(x.level==='正常'?'ok':(x.level==='重点'?'late':'watch'))+'">'+x.level+'</span>'+(x.note?'<br><span class="tiny">'+esc(x.note)+'</span>':'')+'</span></li>'; }).join(''):'<li><span class="v tiny">还没有观察记录</span></li>')
+      + '</ul></div>'
+      + '<div class="pf-sec"><h3>成长记录 <span>最近 '+gs.length+' 条</span></h3><ul class="pf-list">'
+      + (gs.length?gs.map(function(x){ return '<li><span class="k">'+fmtMD(x.date)+'</span><span class="v">'+esc(x.kind)+(x.height?' · '+x.height+' cm':'')+(x.leaves?' · '+x.leaves+' 片叶':'')+(x.note?'<br><span class="tiny">'+esc(x.note)+'</span>':'')+'</span></li>'; }).join(''):'<li><span class="v tiny">还没有成长记录</span></li>')
+      + '</ul></div>'
+      + '<div class="pf-sec"><h3>问题记录 <span>'+ps.length+' 条</span></h3><ul class="pf-list">'
+      + (ps.length?ps.map(function(x){ return '<li><span class="k">'+fmtMD(x.date)+'</span><span class="v">'+esc(x.symptom)+' · <span class="tag '+(x.status==='已解决'?'ok':'watch')+'">'+x.status+'</span>'+(x.desc?'<br><span class="tiny">'+esc(x.desc)+'</span>':'')+'</span></li>'; }).join(''):'<li><span class="v tiny">没有登记过问题</span></li>')
+      + '</ul></div>'
+      + '<div class="pf-sec"><h3>养护历史 <span>最近 '+ls.length+' 条</span></h3><ul class="pf-list">'
+      + (ls.length?ls.map(function(x){ return '<li><span class="k">'+fmtMD(x.date)+'</span><span class="v">'+esc(x.type)+(x.note?' · '+esc(x.note):'')+'</span></li>'; }).join(''):'<li><span class="v tiny">暂无记录</span></li>')
+      + '</ul></div>'
+      + '<div class="pf-sec"><h3>备注</h3><textarea class="pf-note" id="pf-note" maxlength="200" placeholder="这盆植物的脾气、摆放禁忌……">'+esc(p.note||'')+'</textarea>'
+      + '<div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn btn-sm" data-save-note="'+p.id+'">保存备注</button></div></div>'
+      + '<div class="danger-zone"><p>删除后这盆植物的观察、成长、问题和养护记录都会一并清除。</p>'
+      + '<button class="btn btn-sm btn-danger" data-del-plant="'+p.id+'">删除植物</button></div>';
+    $('#drawer-body').innerHTML=html;
+  }
+  function openDrawer(id){
+    if(!plantById(id)) return;
+    lastFocus=document.activeElement; currentPlant=id;
+    renderDrawer();
+    $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden','false');
+    $('#scrim').classList.add('open'); document.body.style.overflow='hidden';
+    setTimeout(function(){ $('#close-drawer').focus(); },40);
+  }
+  function closeDrawer(){
+    $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden','true');
+    $('#scrim').classList.remove('open'); document.body.style.overflow='';
+    currentPlant=null;
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- todo ---------- */
+  function renderTodo(){
+    var today=getTodayTasks(), up=upcomingTasks();
+    var doneToday=state.tasks.filter(function(t){ return t.done && t.doneAt===todayISO(); });
+    var groups={};
+    today.forEach(function(t){ (groups[t.plantId]=groups[t.plantId]||[]).push(t); });
+
+    var body='';
+    if(!today.length){
+      body=emptyBox('今天没有到期的事。<br>浇水的节奏按土壤干湿调整，不干就不用浇。');
+    } else {
+      body=Object.keys(groups).map(function(pid){
+        var p=plantById(pid);
+        var items=groups[pid].map(function(t){
+          var due=t.due, over=daysBetween(todayDate(), parseISO(due));
+          return '<li class="todo"><input class="todo-check" type="checkbox" data-task="'+t.id+'" aria-label="完成'+esc(typeLabel(t.type))+'">'
+            +'<div class="todo-main"><p class="todo-title">'+typeLabel(t.type)+(t.note?' · '+esc(t.note):'')+'</p>'
+            +'<p class="todo-sub">'+(t.auto?'每 '+p.interval+' 天提醒 · 先摸 3cm 深处土壤':'计划 '+fmtMD(t.due))+' · <span class="'+(over<0?'tag late':'tiny')+'">'+dueText(due)+'</span></p></div>'
+            +'<div class="todo-act">'+(t.auto?'<button class="btn btn-sm" data-postpone="'+pid+'">土还湿</button>':'<button class="icon-btn" data-del-task="'+t.id+'" aria-label="删除这个任务" style="width:30px;height:30px;font-size:14px">×</button>')
+            +'<button class="btn btn-sm btn-primary" data-done="'+t.id+'">'+(t.auto?'浇了水':'完成')+'</button></div></li>';
+        }).join('');
+        return '<div class="pgroup"><div class="pgroup-head"><b>'+esc(p?p.name:'已删除')+'</b><span class="tiny">'+esc(p?p.room:'')+'</span>'
+          +'<button class="link-btn" style="margin-left:auto" data-open="'+pid+'">档案</button></div><ul class="todo-list" style="padding:0">'+items+'</ul></div>';
+      }).join('');
+    }
+
+    var doneHTML=doneToday.length?doneToday.map(function(t){
+      return '<li class="row"><div class="row-main"><p class="row-title"><b>'+esc(plantName(t.plantId))+'</b> · '+esc(t.type)+'</p>'
+        +'<p class="row-sub">今天已完成'+(t.note?' · '+esc(t.note):'')+'</p></div><div class="row-acts"><span class="tag ok">已完成</span></div></li>';
+    }).join(''):'<li class="row"><div class="row-main"><p class="row-sub">今天还没有完成的记录。</p></div></li>';
+
+    var upHTML=up.length?up.map(function(t){
+      return '<li class="row"><div class="row-main"><p class="row-title"><b>'+esc(plantName(t.plantId))+'</b> · '+typeLabel(t.type)+'</p>'
+        +'<p class="row-sub">'+fmtMD(t.due)+' · '+dueText(t.due)+(t.note?' · '+esc(t.note):'')+'</p></div></li>';
+    }).join(''):'<li class="row"><div class="row-main"><p class="row-sub">未来 7 天没有排期。</p></div></li>';
+
+    $('#todo-body').innerHTML='<div class="todo-wrap">'
+      +'<div><section class="panel"><div class="panel-head"><h2>今天与逾期</h2><span class="hint">'+today.length+' 项 · 按植物分组</span></div>'
+      +'<div class="panel-pad" style="padding-top:6px">'+body+'</div></section>'
+      +'<section class="panel" style="margin-top:16px"><div class="panel-head"><h2>今天已完成</h2><span class="hint">'+doneToday.length+' 项</span></div>'
+      +'<div class="panel-pad" style="padding-top:2px"><ul class="row-list">'+doneHTML+'</ul></div></section></div>'
+      +'<section class="panel"><div class="panel-head"><h2>未来 7 天</h2><span class="hint">按计划</span></div>'
+      +'<div class="panel-pad" style="padding-top:2px"><ul class="row-list">'+upHTML+'</ul></div>'
+      +'<div class="panel-pad" style="padding-top:0"><p class="tiny" style="line-height:1.7">浇水提醒只是提示，最终以土壤干湿为准；点了「土还湿」会自动顺延 2 天。</p></div></section></div>';
+  }
+
+  /* ---------- health ---------- */
+  function renderHealth(){
+    var plants=state.plants;
+    var chips='<div class="chips">';
+    ['全部','正常','留意','重点'].forEach(function(l){
+      chips+='<button class="chip" data-hlevel="'+l+'" aria-pressed="'+(ui.hLevel===l)+'">'+l+(l==='全部'?'':' '+state.health.filter(function(h){ return h.level===l; }).length)+'</button>';
+    });
+    chips+='</div>';
+    $('#health-filters').innerHTML=chips
+      +'<select class="sel" id="h-plant" style="margin-left:auto" aria-label="按植物筛选"><option value="all">全部植物</option>'
+      +plants.map(function(p){ return '<option value="'+p.id+'"'+(ui.hPlant===p.id?' selected':'')+'>'+esc(p.name)+'</option>'; }).join('')+'</select>';
+
+    var list=state.health.filter(function(h){
+      if(ui.hPlant!=='all' && h.plantId!==ui.hPlant) return false;
+      if(ui.hLevel!=='全部' && h.level!==ui.hLevel) return false;
+      return true;
+    }).sort(function(a,b){ return b.date.localeCompare(a.date); });
+
+    if(!list.length){ $('#health-body').innerHTML=emptyBox('没有符合条件的观察记录。'); return; }
+
+    $('#health-body').innerHTML='<section class="panel"><div class="panel-head"><h2>观察记录</h2><span class="hint">'+list.length+' 条 · 最新在前</span></div>'
+      +'<div class="panel-pad" style="padding-top:2px"><ul class="row-list">'
+      +list.map(function(h){
+        var p=plantById(h.plantId);
+        return '<li class="row"><div class="row-main">'
+          +'<p class="row-title"><b>'+esc(p?p.name:'已删除')+'</b> <span class="tag '+(h.level==='正常'?'ok':(h.level==='重点'?'late':'watch'))+'">'+h.level+'</span> <span class="tiny">'+fmtMD(h.date)+'</span></p>'
+          +'<p class="row-sub">叶色 '+esc(h.color)+' · 长势 '+esc(h.vigor)+' · 土壤 '+esc(h.soil)+' · 虫害 '+esc(h.pest)+'</p>'
+          +(h.note?'<p class="row-sub">'+esc(h.note)+'</p>':'')
+          +'</div><div class="row-acts"><button class="btn btn-sm" data-edit-health="'+h.id+'">编辑</button><button class="btn btn-sm btn-danger" data-del-health="'+h.id+'">删除</button></div></li>';
+      }).join('')+'</ul></div></section>';
+  }
+
+  /* ---------- diary ---------- */
+  function renderDiary(){
+    $('#diary-filters').innerHTML='<select class="sel" id="d-plant" aria-label="按植物筛选"><option value="all">全部植物</option>'
+      +state.plants.map(function(p){ return '<option value="'+p.id+'"'+(ui.dPlant===p.id?' selected':'')+'>'+esc(p.name)+'</option>'; }).join('')
+      +'</select><span class="tiny" style="margin-left:auto">共 '+state.growth.length+' 条记录</span>';
+
+    var list=state.growth.filter(function(g){ return ui.dPlant==='all'||g.plantId===ui.dPlant; })
+      .sort(function(a,b){ return b.date.localeCompare(a.date); });
+    if(!list.length){ $('#diary-body').innerHTML=emptyBox('还没有成长记录。<br>拍一张新芽或开花，写下株高，时间轴就长出来了。','<br><button class="btn btn-sm btn-primary" data-add="growth">写第一条</button>'); return; }
+
+    var months={};
+    list.forEach(function(g){ var k=g.date.slice(0,7); (months[k]=months[k]||[]).push(g); });
+    var html='';
+    Object.keys(months).sort().reverse().forEach(function(k){
+      var d=parseISO(k+'-01');
+      html+='<p class="month-label">'+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 <span>'+months[k].length+' 条</span></p>';
+      html+='<ol class="timeline">'+months[k].map(function(g){
+        var p=plantById(g.plantId);
+        return '<li class="tl growth"><p class="tl-date">'+fmtMD(g.date)+' · '+esc(p?p.name:'已删除')+'</p>'
+          +'<div class="tl-body"><div class="tl-text"><p class="tl-title">'+esc(g.kind)+(g.height?' · '+g.height+' cm':'')+(g.leaves?' · '+g.leaves+' 片叶':'')+'</p>'
+          +(g.note?'<p class="tl-note">'+esc(g.note)+'</p>':'')
+          +'<div style="margin-top:6px;display:flex;gap:8px"><button class="link-btn" data-edit-growth="'+g.id+'">编辑</button><button class="link-btn" data-del-growth="'+g.id+'" style="color:var(--warn)">删除</button></div>'
+          +'</div>'+(g.photo?'<img class="tl-thumb" src="'+g.photo+'" alt="'+esc(g.kind)+'照片">':'')+'</div></li>';
+      }).join('')+'</ol>';
+    });
+    $('#diary-body').innerHTML='<div style="max-width:820px">'+html+'</div>';
+  }
+
+  /* ---------- calendar ---------- */
+  var TYPEKEY={浇水:'water',施肥:'feed',修剪:'prune',换盆:'repot',检查:'check'};
+  function dayLogs(ds){
+    return state.logs.filter(function(l){
+      if(l.date!==ds) return false;
+      if(ui.calPlant!=='all' && l.plantId!==ui.calPlant) return false;
+      if(ui.calType!=='全部' && l.type!==ui.calType) return false;
+      return true;
+    });
+  }
+  function renderCalendar(){
+    var chips='<div class="chips">';
+    ['全部','浇水','施肥','修剪','换盆','检查'].forEach(function(t){
+      chips+='<button class="chip" data-ctype="'+t+'" aria-pressed="'+(ui.calType===t)+'">'+t+'</button>';
+    });
+    chips+='</div>';
+    $('#calendar-filters').innerHTML=chips
+      +'<select class="sel" id="c-plant" style="margin-left:auto" aria-label="按植物筛选"><option value="all">全部植物</option>'
+      +state.plants.map(function(p){ return '<option value="'+p.id+'"'+(ui.calPlant===p.id?' selected':'')+'>'+esc(p.name)+'</option>'; }).join('')+'</select>';
+
+    var parts=ui.calMonth.split('-'), y=+parts[0], m=+parts[1];
+    var first=new Date(y,m-1,1), startDow=(first.getDay()+6)%7, days=new Date(y,m,0).getDate();
+    var cells='';
+    ['一','二','三','四','五','六','日'].forEach(function(w){ cells+='<div class="cal-dow">'+w+'</div>'; });
+    for(var i=0;i<startDow;i++) cells+='<div class="cal-cell is-empty"></div>';
+    for(var d=1;d<=days;d++){
+      var ds=y+'-'+pad(m)+'-'+pad(d);
+      var lg=dayLogs(ds), types=[];
+      lg.forEach(function(l){ if(types.indexOf(l.type)<0) types.push(l.type); });
+      cells+='<button class="cal-cell'+(ds===todayISO()?' is-today':'')+(ds===ui.calSel?' is-sel':'')+'" data-day="'+ds+'" aria-label="'+fmtCN(ds)+'，'+lg.length+' 条记录">'
+        +'<span class="cal-d">'+d+'</span><span class="cal-dots">'+types.map(function(t){ return '<i class="t-'+(TYPEKEY[t]||'water')+'"></i>'; }).join('')+'</span>'
+        +(lg.length?'<span class="cal-count">'+lg.length+' 条</span>':'')+'</button>';
+    }
+    var sel=dayLogs(ui.calSel);
+    var listHTML=sel.length?sel.map(function(l){
+      return '<li class="row"><div class="row-main"><p class="row-title"><b>'+esc(plantName(l.plantId))+'</b> · '+esc(l.type)+'</p>'
+        +(l.note?'<p class="row-sub">'+esc(l.note)+'</p>':'')+'</div></li>';
+    }).join(''):'<li class="row"><div class="row-main"><p class="row-sub">这一天没有记录。</p></div></li>';
+
+    $('#calendar-body').innerHTML='<section class="panel"><div class="cal-head"><h3>'+y+' 年 '+m+' 月</h3>'
+      +'<div class="cal-nav"><button class="icon-btn" data-cal-nav="-1" aria-label="上个月">‹</button><button class="icon-btn" data-cal-nav="1" aria-label="下个月">›</button></div></div>'
+      +'<div class="cal">'+cells+'</div>'
+      +'<div class="legend"><span><i class="t-water"></i>浇水</span><span><i class="t-feed"></i>施肥</span><span><i class="t-prune"></i>修剪</span><span><i class="t-repot"></i>换盆</span><span><i class="t-check"></i>检查</span></div></section>'
+      +'<section class="panel"><div class="panel-head"><h2>'+fmtCN(ui.calSel)+'</h2><span class="hint">'+sel.length+' 条</span></div>'
+      +'<div class="panel-pad" style="padding-top:2px"><ul class="row-list">'+listHTML+'</ul></div></section>';
+  }
+
+  /* ---------- issues ---------- */
+  function renderIssues(){
+    var chips='<div class="chips">';
+    ['全部','处理中','已解决'].forEach(function(s){
+      chips+='<button class="chip" data-istatus="'+s+'" aria-pressed="'+(ui.issueStatus===s)+'">'+s+(s==='全部'?'':' '+state.problems.filter(function(p){ return p.status===s; }).length)+'</button>';
+    });
+    chips+='</div>';
+    $('#issues-filters').innerHTML=chips
+      +'<select class="sel" id="i-plant" style="margin-left:auto" aria-label="按植物筛选"><option value="all">全部植物</option>'
+      +state.plants.map(function(p){ return '<option value="'+p.id+'"'+(ui.iPlant===p.id?' selected':'')+'>'+esc(p.name)+'</option>'; }).join('')+'</select>';
+
+    var list=state.problems.filter(function(x){
+      if(ui.issueStatus!=='全部' && x.status!==ui.issueStatus) return false;
+      if(ui.iPlant && ui.iPlant!=='all' && x.plantId!==ui.iPlant) return false;
+      return true;
+    }).sort(function(a,b){ return b.date.localeCompare(a.date); });
+
+    if(!list.length){ $('#issues-body').innerHTML=emptyBox('没有符合条件的问题记录。'); return; }
+    $('#issues-body').innerHTML='<div class="issue-grid">'+list.map(function(x){
+      var p=plantById(x.plantId);
+      return '<article class="issue-card"><div class="issue-head"><h3>'+esc(x.symptom)+'</h3>'
+        +'<span class="tag '+(x.status==='已解决'?'ok':'watch')+'">'+x.status+'</span></div>'
+        +'<p class="issue-meta">'+esc(p?p.name:'已删除')+' · '+fmtMD(x.date)+'</p>'
+        +'<p class="issue-desc">'+esc(x.desc||'（没有填写现象描述）')+'</p>'
+        +'<div class="issue-block"><span>处理措施</span><p>'+esc(x.action||'未填写')+'</p></div>'
+        +'<div class="issue-block"><span>处理结果</span><p>'+esc(x.result||(x.status==='已解决'?'已标记解决，未补充结果':'还没有结果，继续观察'))+'</p></div>'
+        +'<div class="issue-foot">'+(x.status!=='已解决'?'<button class="btn btn-sm" data-resolve="'+x.id+'">标记已解决</button>':'<span class="tiny">已归档</span>')
+        +'<span style="margin-left:auto;display:flex;gap:8px"><button class="link-btn" data-edit-problem="'+x.id+'">编辑</button><button class="link-btn" data-del-problem="'+x.id+'" style="color:var(--warn)">删除</button></span></div>'
+        +'</article>';
+    }).join('')+'</div>';
+  }
+
+  /* ---------- knowledge ---------- */
+  function renderKnowledge(){
+    var chips='<div class="chips"><button class="chip" data-kbplant="all" aria-pressed="'+(ui.kbPlant==='all')+'">全部品种</button>';
+    state.plants.forEach(function(p){
+      if(!state.knowledge.some(function(k){ return k.plantId===p.id; })) return;
+      chips+='<button class="chip" data-kbplant="'+p.id+'" aria-pressed="'+(ui.kbPlant===p.id)+'">'+esc(p.name)+'</button>';
+    });
+    chips+='</div>';
+    $('#knowledge-filters').innerHTML=chips
+      +'<div class="search-box" style="margin-left:auto"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="search" id="kb-q" type="search" placeholder="搜品种或要点" value="'+esc(ui.kbq)+'" aria-label="搜索知识卡"></div>';
+    renderKbList();
+  }
+  function renderKbList(){
+    var q=ui.kbq.trim().toLowerCase();
+    var list=state.knowledge.filter(function(k){
+      if(ui.kbPlant!=='all' && k.plantId!==ui.kbPlant) return false;
+      if(q && (k.title+' '+k.light+' '+k.soil+' '+k.season+' '+k.tip).toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    if(!list.length){ $('#knowledge-body').innerHTML=emptyBox('没有符合条件的知识卡。'); return; }
+    $('#knowledge-body').innerHTML='<div class="kb-grid">'+list.map(function(k){
+      return '<article class="kb-card"><div class="kb-head"><h3>'+esc(k.title)+'</h3>'
+        +'<div class="kb-tools"><button class="icon-btn" data-edit-kb="'+k.id+'" aria-label="编辑知识卡"><svg aria-hidden="true"><use href="#i-edit"/></svg></button><button class="icon-btn" data-del-kb="'+k.id+'" aria-label="删除知识卡"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div></div>'
+        +'<dl class="kb-list"><div><dt>光照</dt><dd>'+esc(k.light||'—')+'</dd></div><div><dt>土壤</dt><dd>'+esc(k.soil||'—')+'</dd></div><div><dt>季节</dt><dd>'+esc(k.season||'—')+'</dd></div></dl>'
+        +(k.tip?'<p class="kb-tip">'+esc(k.tip)+'</p>':'')+'</article>';
+    }).join('')+'</div>';
+  }
+
+  /* ---------- report ---------- */
+  function renderReport(){
+    var since=addDays(todayISO(),-30);
+    var care30=state.logs.filter(function(l){ return l.date>=since; }).length;
+    var openIssues=state.problems.filter(function(x){ return x.status==='处理中'; }).length;
+    var watch=state.plants.filter(function(p){ var h=latestHealth(p.id); return h&&h.level!=='正常'; }).length;
+
+    var weeks=[];
+    var t=todayDate(), dow=(t.getDay()+6)%7, start=new Date(t); start.setDate(t.getDate()-dow);
+    for(var i=5;i>=0;i--){
+      var s=new Date(start); s.setDate(start.getDate()-7*i);
+      var e=new Date(s); e.setDate(s.getDate()+6);
+      weeks.push({ start:isoOf(s), end:isoOf(e), label:(s.getMonth()+1)+'/'+s.getDate(), count:0, current:i===0 });
+    }
+    state.logs.forEach(function(l){ weeks.forEach(function(w){ if(l.date>=w.start&&l.date<=w.end) w.count++; }); });
+    var wmax=Math.max.apply(null,weeks.map(function(w){ return w.count; }).concat([1]));
+
+    var types=['浇水','施肥','修剪','换盆','检查'];
+    var typeCount={}; types.forEach(function(t){ typeCount[t]=state.logs.filter(function(l){ return l.type===t; }).length; });
+    var tmax=Math.max.apply(null,types.map(function(t){ return typeCount[t]; }).concat([1]));
+
+    var rooms={}; state.plants.forEach(function(p){ rooms[p.room]=(rooms[p.room]||0)+1; });
+    var rmax=Math.max.apply(null,Object.keys(rooms).map(function(r){ return rooms[r]; }).concat([1]));
+
+    var rows=state.plants.map(function(p){
+      var gs=state.growth.filter(function(g){ return g.plantId===p.id; }).sort(function(a,b){ return a.date.localeCompare(b.date); });
+      if(!gs.length) return null;
+      var first=gs[0], last=gs[gs.length-1];
+      var delta=(gs.length>1&&first.height&&last.height)?(last.height-first.height):null;
+      return { name:p.name, count:gs.length, latest:last.height||null, delta:delta, date:last.date };
+    }).filter(Boolean);
+
+    $('#report-body').innerHTML=
+      '<div class="stats">'
+      + '<dl class="stat"><dt>植物数量</dt><dd>'+state.plants.length+'<small>盆</small></dd></dl>'
+      + '<dl class="stat"><dt>近 30 天养护</dt><dd>'+care30+'<small>次</small></dd></dl>'
+      + '<dl class="stat"><dt>成长记录</dt><dd>'+state.growth.length+'<small>条</small></dd></dl>'
+      + '<dl class="stat"><dt>需关注</dt><dd>'+watch+'<small>盆</small></dd></dl>'
+      + '<dl class="stat"><dt>待处理问题</dt><dd>'+openIssues+'<small>个</small></dd></dl>'
+      + '</div>'
+      + '<div class="report-grid">'
+      + '<section class="panel"><div class="panel-head"><h2>近 6 周养护次数</h2><span class="hint">合计 '+state.logs.length+' 条历史</span></div>'
+      + '<div class="bars">'+weeks.map(function(w){
+          return '<div class="bar"><b>'+w.count+'</b><i style="height:'+Math.max(4,Math.round(w.count/wmax*104))+'px"></i><span>'+(w.current?'本周':w.label)+'</span></div>';
+        }).join('')+'</div>'
+      + '<p class="tiny" style="padding:0 18px 14px">按周一到周日统计，本周仍在进行中。</p></section>'
+      + '<section class="panel"><div class="panel-head"><h2>养护类型分布</h2><span class="hint">全部历史</span></div><div class="panel-pad" style="padding-top:10px">'
+      + types.map(function(t){ return '<div class="hbar"><em>'+t+'</em><span class="track"><i style="width:'+Math.round(typeCount[t]/tmax*100)+'%"></i></span><b>'+typeCount[t]+'</b></div>'; }).join('')
+      + '</div></section></div>'
+      + '<div class="report-grid">'
+      + '<section class="panel"><div class="panel-head"><h2>植物分布</h2><span class="hint">按摆放位置</span></div><div class="panel-pad" style="padding-top:10px">'
+      + Object.keys(rooms).map(function(r){ return '<div class="hbar"><em>'+esc(r)+'</em><span class="track"><i style="width:'+Math.round(rooms[r]/rmax*100)+'%"></i></span><b>'+rooms[r]+'</b></div>'; }).join('')
+      + '</div></section>'
+      + '<section class="panel"><div class="panel-head"><h2>成长变化</h2><span class="hint">按记录里的株高</span></div><div class="panel-pad" style="padding-top:6px">'
+      + (rows.length?'<table class="tbl"><thead><tr><th>植物</th><th class="num">最新株高</th><th class="num">变化</th><th class="num">记录</th></tr></thead><tbody>'
+          + rows.map(function(r){
+            var d=r.delta===null?'—':(r.delta>0?'+'+r.delta+' cm':(r.delta<0?r.delta+' cm':'持平'));
+            return '<tr><td>'+esc(r.name)+'</td><td class="num">'+(r.latest?r.latest+' cm':'—')+'</td><td class="num">'+d+'</td><td class="num">'+r.count+'</td></tr>';
+          }).join('')+'</tbody></table>'
+        :'<p class="tiny">还没有成长记录，去「成长日记」写一条。</p>')
+      + '</div></section></div>'
+      + '<p class="tiny" style="margin-top:14px;line-height:1.8">统计口径：养护次数按养护日志计数，成长变化取同一盆植物最早与最新一次记录的株高差；健康状态只来自观察记录，不做自动检测。</p>';
+  }
+
+  /* ---------- modal forms ---------- */
+  function openModal(title, html){
+    $('#modal-title').textContent=title;
+    $('#modal-body').innerHTML=html;
+    $('#modal').classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(function(){ var f=$('#modal-body input:not([type=file]),#modal-body select,#modal-body textarea'); if(f) f.focus(); },50);
+  }
+  function closeModal(){
+    $('#modal').classList.remove('open');
+    if(!$('#drawer').classList.contains('open')) document.body.style.overflow='';
+  }
+  function selectOpts(list, sel){
+    return list.map(function(x){ return '<option value="'+esc(x)+'"'+(x===sel?' selected':'')+'>'+esc(x)+'</option>'; }).join('');
+  }
+  function formFoot(label){
+    return '<div class="form-foot"><button type="button" class="btn btn-ghost" data-close>取消</button><button type="submit" class="btn btn-primary">'+(label||'保存')+'</button></div>';
+  }
+  function openForm(kind, data){
+    data=data||{};
+    pendingPhoto=data.photo||null;
+    var body='', title='', h='';
+    if(kind==='plant'){
+      title=data.id?'编辑植物':'添加植物';
+      var rooms=['客厅','阳台','卧室','书桌','厨房','卫生间','其他'];
+      if(data.room && rooms.indexOf(data.room)<0) rooms.push(data.room);
+      var lights=['明亮散射','东窗散射光','全日照','半阴','耐阴'];
+      if(data.light && lights.indexOf(data.light)<0) lights.push(data.light);
+      h='<form id="modal-form" data-kind="plant"><input type="hidden" name="recordId" value="'+esc(data.id||'')+'"><div class="form-grid">'
+        +'<label><span>植物名称 <b class="req">*</b></span><input name="name" required maxlength="24" value="'+esc(data.name||'')+'" placeholder="如：龟背竹"></label>'
+        +'<label>品种 / 学名<input name="latin" maxlength="40" value="'+esc(data.latin||'')+'" placeholder="如：Monstera deliciosa"></label>'
+        +'<label>摆放位置<select name="room">'+selectOpts(rooms,data.room||'客厅')+'</select></label>'
+        +'<label>光照条件<select name="light">'+selectOpts(lights,data.light||'明亮散射')+'</select></label>'
+        +'<label>盆器与尺寸<input name="pot" maxlength="20" value="'+esc(data.pot||'')+'" placeholder="如：陶盆 16cm"></label>'
+        +'<label>浇水间隔（天）<input name="interval" type="number" min="1" max="120" step="1" value="'+(data.interval||7)+'"></label>'
+        +'<label>购入日期<input name="acquired" type="date" value="'+(data.acquired||todayISO())+'"></label>'
+        +'<label>上次浇水日期<input name="lastWater" type="date" value="'+(data.lastWater||todayISO())+'"></label>'
+        +'<label class="full">备注<input name="note" maxlength="80" value="'+esc(data.note||'')+'" placeholder="养护要点、摆放禁忌……"></label>'
+        +photoBlock(pendingPhoto)+'</div><p class="form-err" id="form-err" hidden></p>'+formFoot(data.id?'保存修改':'加入花园')+'</form>';
+    } else if(kind==='task'){
+      title='新建任务';
+      h='<form id="modal-form" data-kind="task"><div class="form-grid">'
+        +'<label>植物<select name="plantId">'+plantOptions(data.plantId||(state.plants[0]||{}).id)+'</select></label>'
+        +'<label>任务类型<select name="type">'+selectOpts(['施肥','修剪','换盆','浇水'],data.type||'施肥')+'</select></label>'
+        +'<label>计划日期<input name="due" type="date" value="'+(data.due||todayISO())+'" required></label>'
+        +'<label class="full">备注<input name="note" maxlength="60" value="'+esc(data.note||'')+'" placeholder="如：缓释肥 5g"></label>'
+        +'</div>'+formFoot('添加任务')+'</form>';
+    } else if(kind==='health'){
+      title=data.id?'编辑观察记录':'记录一次观察';
+      h='<form id="modal-form" data-kind="health"><input type="hidden" name="recordId" value="'+esc(data.id||'')+'"><div class="form-grid">'
+        +'<label>植物<select name="plantId">'+plantOptions(data.plantId||(state.plants[0]||{}).id)+'</select></label>'
+        +'<label>观察日期<input name="date" type="date" value="'+(data.date||todayISO())+'" required></label>'
+        +'<label>叶色<select name="color">'+selectOpts(['翠绿','偏黄','发暗','焦边'],data.color||'翠绿')+'</select></label>'
+        +'<label>长势<select name="vigor">'+selectOpts(['旺盛','平稳','停滞','徒长'],data.vigor||'平稳')+'</select></label>'
+        +'<label>土壤干湿<select name="soil">'+selectOpts(['偏干','适中','偏湿'],data.soil||'适中')+'</select></label>'
+        +'<label>虫害<select name="pest">'+selectOpts(['无','少量','明显'],data.pest||'无')+'</select></label>'
+        +'<label>关注等级<select name="level">'+selectOpts(['正常','留意','重点'],data.level||'正常')+'</select></label>'
+        +'<label class="full">观察笔记<input name="note" maxlength="80" value="'+esc(data.note||'')+'" placeholder="如：靠窗侧叶尖发黄，已挪位"></label>'
+        +'</div>'+formFoot('保存观察')+'</form>';
+    } else if(kind==='growth'){
+      title=data.id?'编辑成长记录':'写一条成长记录';
+      h='<form id="modal-form" data-kind="growth"><input type="hidden" name="recordId" value="'+esc(data.id||'')+'"><div class="form-grid">'
+        +'<label>植物<select name="plantId">'+plantOptions(data.plantId||(state.plants[0]||{}).id)+'</select></label>'
+        +'<label>记录日期<input name="date" type="date" value="'+(data.date||todayISO())+'" required></label>'
+        +'<label>记录类型<select name="kind">'+selectOpts(['新芽','新叶','开花','长高','修剪后','常规'],data.kind||'新芽')+'</select></label>'
+        +'<label>株高（cm）<input name="height" type="number" min="0" max="500" step="0.5" value="'+(data.height||'')+'" placeholder="可选"></label>'
+        +'<label>叶片数<input name="leaves" type="number" min="0" max="999" step="1" value="'+(data.leaves||'')+'" placeholder="可选"></label>'
+        +'<label class="full">这一条记什么<input name="note" maxlength="100" value="'+esc(data.note||'')+'" placeholder="如：第 6 片新叶完全开背"></label>'
+        +photoBlock(pendingPhoto)+'</div>'+formFoot('保存记录')+'</form>';
+    } else if(kind==='problem'){
+      title=data.id?'编辑问题记录':'登记一个问题';
+      h='<form id="modal-form" data-kind="problem"><input type="hidden" name="recordId" value="'+esc(data.id||'')+'"><div class="form-grid">'
+        +'<label>植物<select name="plantId">'+plantOptions(data.plantId||(state.plants[0]||{}).id)+'</select></label>'
+        +'<label>发现日期<input name="date" type="date" value="'+(data.date||todayISO())+'" required></label>'
+        +'<label>症状<select name="symptom">'+selectOpts(['黄叶','掉叶','萎蔫','虫害','烂根','徒长','其他'],data.symptom||'黄叶')+'</select></label>'
+        +'<label>状态<select name="status">'+selectOpts(['处理中','已解决'],data.status||'处理中')+'</select></label>'
+        +'<label class="full">现象描述<textarea name="desc" maxlength="160" placeholder="什么位置、什么表现、持续多久">'+esc(data.desc||'')+'</textarea></label>'
+        +'<label class="full">处理措施<textarea name="action" maxlength="160" placeholder="做了什么调整">'+esc(data.action||'')+'</textarea></label>'
+        +'<label class="full">处理结果<input name="result" maxlength="100" value="'+esc(data.result||'')+'" placeholder="观察后回来补填"></label>'
+        +'</div>'+formFoot('保存')+'</form>';
+    } else if(kind==='knowledge'){
+      title=data.id?'编辑知识卡':'新建知识卡';
+      h='<form id="modal-form" data-kind="knowledge"><input type="hidden" name="recordId" value="'+esc(data.id||'')+'"><div class="form-grid">'
+        +'<label><span>品种名称 <b class="req">*</b></span><input name="title" required maxlength="24" value="'+esc(data.title||'')+'" placeholder="如：龟背竹"></label>'
+        +'<label>关联植物<select name="plantId"><option value="">不关联</option>'+plantOptions(data.plantId||'')+'</select></label>'
+        +'<label class="full">光照<textarea name="light" maxlength="120" placeholder="需要什么光，忌什么">'+esc(data.light||'')+'</textarea></label>'
+        +'<label class="full">土壤<textarea name="soil" maxlength="120" placeholder="配土比例、盆器要求">'+esc(data.soil||'')+'</textarea></label>'
+        +'<label class="full">季节注意事项<textarea name="season" maxlength="120" placeholder="冬夏怎么调整">'+esc(data.season||'')+'</textarea></label>'
+        +'<label class="full">小技巧<input name="tip" maxlength="120" value="'+esc(data.tip||'')+'" placeholder="一句最想记住的"></label>'
+        +'</div>'+formFoot('保存知识卡')+'</form>';
+    } else if(kind==='log'){
+      title='补记一条养护';
+      h='<form id="modal-form" data-kind="log"><div class="form-grid">'
+        +'<label>植物<select name="plantId">'+plantOptions(data.plantId||(state.plants[0]||{}).id)+'</select></label>'
+        +'<label>日期<input name="date" type="date" value="'+(data.date||todayISO())+'" required></label>'
+        +'<label>类型<select name="type">'+selectOpts(['浇水','施肥','修剪','换盆','检查'],data.type||'浇水')+'</select></label>'
+        +'<label class="full">备注<input name="note" maxlength="80" value="'+esc(data.note||'')+'" placeholder="如：浇透，托盘积水倒掉"></label>'
+        +'</div>'+formFoot('保存记录')+'</form>';
+    }
+    openModal(title,h);
+  }
+
+  /* ---------- photo ---------- */
+  function readImage(file, cb){
+    var fr=new FileReader();
+    fr.onload=function(ev){
+      var img=new Image();
+      img.onload=function(){
+        var max=900, w=img.width, h=img.height, s=Math.min(1,max/Math.max(w,h));
+        w=Math.round(w*s); h=Math.round(h*s);
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        cb(c.toDataURL('image/jpeg',0.72));
+      };
+      img.onerror=function(){ toast('这张图片读不出来，换一张试试'); };
+      img.src=ev.target.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  /* ---------- save / delete ---------- */
+  function handleForm(kind, form){
+    var fd=new FormData(form), o={};
+    fd.forEach(function(v,k){ o[k]=v; });
+    var err=$('#form-err');
+    function fail(msg){ if(err){ err.textContent=msg; err.hidden=false; } return; }
+    var today=todayISO();
+
+    if(kind==='plant'){
+      var name=(o.name||'').trim();
+      if(!name) return fail('请填写植物名称');
+      var iv=parseInt(o.interval,10);
+      if(isNaN(iv)||iv<1||iv>120) return fail('浇水间隔请填 1—120 天');
+      if(o.recordId){
+        var p=plantById(o.recordId); if(!p) return;
+        p.name=name; p.latin=(o.latin||'').trim(); p.room=o.room; p.light=o.light; p.pot=(o.pot||'').trim();
+        p.interval=iv; p.acquired=o.acquired||p.acquired; p.note=(o.note||'').trim();
+        p.photo=pendingPhoto; p.art=artFor(name,o.latin);
+        p.lastWater=o.lastWater||p.lastWater;
+        p.nextWater=addDays(p.lastWater,iv);
+        save(); closeModal(); renderAll(); toast('已保存「'+name+'」');
+      } else {
+        var np={ id:uid('p'), name:name, latin:(o.latin||'').trim(), room:o.room, light:o.light, pot:(o.pot||'').trim(),
+          interval:iv, acquired:o.acquired||today, lastWater:o.lastWater||today, lastFeed:'', lastRepot:'', lastPrune:'',
+          photo:pendingPhoto, note:(o.note||'').trim(), art:artFor(name,o.latin) };
+        np.nextWater=addDays(np.lastWater,iv);
+        state.plants.push(np);
+        save(); closeModal(); renderAll(); toast(name+' 已加入花园');
+      }
+      return;
+    }
+    if(kind==='task'){
+      if(!o.plantId) return fail('请选择植物');
+      if(!o.due) return fail('请选择计划日期');
+      state.tasks.push({ id:uid('t'), plantId:o.plantId, type:o.type, due:o.due, note:(o.note||'').trim(), done:false });
+      save(); closeModal(); renderAll(); toast('任务已排入 '+fmtMD(o.due));
+      return;
+    }
+    if(kind==='health'){
+      if(!o.plantId) return fail('请选择植物');
+      if(o.recordId){
+        var h=state.health.filter(function(x){ return x.id===o.recordId; })[0]; if(!h) return;
+        h.plantId=o.plantId; h.date=o.date; h.color=o.color; h.vigor=o.vigor; h.soil=o.soil; h.pest=o.pest; h.level=o.level; h.note=(o.note||'').trim();
+      } else {
+        state.health.push({ id:uid('h'), plantId:o.plantId, date:o.date||today, color:o.color, vigor:o.vigor, soil:o.soil, pest:o.pest, level:o.level, note:(o.note||'').trim() });
+      }
+      save(); closeModal(); renderAll(); toast('观察记录已保存');
+      return;
+    }
+    if(kind==='growth'){
+      if(!o.plantId) return fail('请选择植物');
+      var gh=o.height===''?null:Number(o.height), gl=o.leaves===''?null:Number(o.leaves);
+      if(o.recordId){
+        var g=state.growth.filter(function(x){ return x.id===o.recordId; })[0]; if(!g) return;
+        g.plantId=o.plantId; g.date=o.date; g.kind=o.kind; g.height=gh; g.leaves=gl; g.note=(o.note||'').trim(); g.photo=pendingPhoto;
+      } else {
+        state.growth.push({ id:uid('g'), plantId:o.plantId, date:o.date||today, kind:o.kind, height:gh, leaves:gl, note:(o.note||'').trim(), photo:pendingPhoto });
+      }
+      save(); closeModal(); renderAll(); toast('成长记录已保存');
+      return;
+    }
+    if(kind==='problem'){
+      if(!o.plantId) return fail('请选择植物');
+      if(o.recordId){
+        var pr=state.problems.filter(function(x){ return x.id===o.recordId; })[0]; if(!pr) return;
+        pr.plantId=o.plantId; pr.date=o.date; pr.symptom=o.symptom; pr.desc=(o.desc||'').trim(); pr.action=(o.action||'').trim(); pr.status=o.status; pr.result=(o.result||'').trim();
+      } else {
+        state.problems.push({ id:uid('pr'), plantId:o.plantId, date:o.date||today, symptom:o.symptom, desc:(o.desc||'').trim(), action:(o.action||'').trim(), status:o.status, result:(o.result||'').trim() });
+      }
+      save(); closeModal(); renderAll(); toast('问题记录已保存');
+      return;
+    }
+    if(kind==='knowledge'){
+      var title=(o.title||'').trim();
+      if(!title) return fail('请填写品种名称');
+      if(o.recordId){
+        var k=state.knowledge.filter(function(x){ return x.id===o.recordId; })[0]; if(!k) return;
+        k.title=title; k.plantId=o.plantId||''; k.light=o.light; k.soil=o.soil; k.season=o.season; k.tip=(o.tip||'').trim();
+      } else {
+        state.knowledge.push({ id:uid('k'), title:title, plantId:o.plantId||'', light:o.light||'', soil:o.soil||'', season:o.season||'', tip:(o.tip||'').trim() });
+      }
+      save(); closeModal(); renderAll(); toast('知识卡已保存');
+      return;
+    }
+    if(kind==='log'){
+      if(!o.plantId) return fail('请选择植物');
+      var lp=plantById(o.plantId);
+      logCare(o.plantId, o.type, (o.note||'').trim(), o.date||today);
+      if(lp){
+        var d=o.date||today;
+        if(o.type==='浇水' && (!lp.lastWater || d>=lp.lastWater)){ lp.lastWater=d; lp.nextWater=addDays(d,lp.interval); }
+        if(o.type==='施肥' && (!lp.lastFeed || d>=lp.lastFeed)) lp.lastFeed=d;
+        if(o.type==='修剪' && (!lp.lastPrune || d>=lp.lastPrune)) lp.lastPrune=d;
+        if(o.type==='换盆' && (!lp.lastRepot || d>=lp.lastRepot)) lp.lastRepot=d;
+      }
+      save(); closeModal(); renderAll(); toast('已补记 '+o.type);
+      return;
+    }
+  }
+
+  function deletePlant(id){
+    var p=plantById(id); if(!p) return;
+    state.plants=state.plants.filter(function(x){ return x.id!==id; });
+    state.logs=state.logs.filter(function(x){ return x.plantId!==id; });
+    state.health=state.health.filter(function(x){ return x.plantId!==id; });
+    state.growth=state.growth.filter(function(x){ return x.plantId!==id; });
+    state.problems=state.problems.filter(function(x){ return x.plantId!==id; });
+    state.tasks=state.tasks.filter(function(x){ return x.plantId!==id; });
+    state.knowledge.forEach(function(k){ if(k.plantId===id) k.plantId=''; });
+    closeDrawer(); save(); renderAll(); toast('「'+p.name+'」已从花园移除');
+  }
+
+  /* ---------- export / import ---------- */
+  function exportData(){
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='养花工作台备份-'+todayISO()+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1500);
+    toast('已导出 JSON 备份，照片也在里面');
+  }
+  function normalizeState(s){
+    ['plants','logs','tasks','health','growth','problems','knowledge'].forEach(function(k){ if(!Array.isArray(s[k])) s[k]=[]; });
+    s.plants.forEach(function(p){ if(!p.art) p.art=artFor(p.name,p.latin); });
+    return s;
+  }
+  function importFile(file){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var d=null;
+      try{ d=JSON.parse(fr.result); }catch(e){ d=null; }
+      if(!d||!Array.isArray(d.plants)){ toast('这个文件不是工作台备份'); return; }
+      normalizeState(d);
+      openModal('导入备份','<p style="font-size:13px;line-height:1.9">备份里有 <b>'+d.plants.length+'</b> 盆植物、<b>'+d.logs.length+'</b> 条养护记录、<b>'+d.growth.length+'</b> 条成长记录。<br>导入会覆盖这台设备上的现有数据，无法撤销。</p>'
+        +'<div class="form-foot"><button type="button" class="btn btn-ghost" data-close>取消</button><button type="button" class="btn btn-primary" id="confirm-import">覆盖导入</button></div>');
+      window.__pending=d;
+    };
+    fr.readAsText(file);
+  }
+
+  /* ---------- view switch / meta ---------- */
+  function renderMeta(){
+    $('#sub-line').textContent=state.plants.length+' 盆植物 · '+roomCount()+' 个角落 · 一花一档';
+    var t=todayDate();
+    $('#stamp-date').textContent=t.getFullYear()+' 年 '+(t.getMonth()+1)+' 月 '+t.getDate()+' 日';
+    $('#stamp-week').textContent=WEEK[t.getDay()];
+    $('#tab-n-garden').textContent=state.plants.length;
+    $('#tab-n-todo').textContent=getTodayTasks().length;
+  }
+  function renderAll(){
+    renderMeta();
+    var v=ui.view;
+    if(v==='home') renderHome();
+    else if(v==='garden') renderGarden();
+    else if(v==='todo') renderTodo();
+    else if(v==='health') renderHealth();
+    else if(v==='diary') renderDiary();
+    else if(v==='calendar') renderCalendar();
+    else if(v==='issues') renderIssues();
+    else if(v==='knowledge') renderKnowledge();
+    else if(v==='report') renderReport();
+    if(currentPlant && $('#drawer').classList.contains('open')) renderDrawer();
+  }
+  var MORE_VIEWS=['health','diary','issues','knowledge','report'];
+  function switchView(name){
+    ui.view=name;
+    $$('.view').forEach(function(s){ s.classList.toggle('is-active', s.getAttribute('data-view')===name); });
+    $$('.tab').forEach(function(b){ b.classList.toggle('is-active', b.getAttribute('data-nav')===name); });
+    $$('#tabbar button').forEach(function(b){
+      var v=b.getAttribute('data-nav');
+      b.classList.toggle('is-active', v===name || (v===null && MORE_VIEWS.indexOf(name)>=0));
+    });
+    renderAll();
+    window.scrollTo(0,0);
+  }
+  var installEvent=null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvent=e; });
+  function openMore(){
+    var items=[
+      ['health','健康观察','叶色、长势、土壤、虫害','i-leaf'],
+      ['diary','成长日记','新芽开花与株高时间轴','i-camera'],
+      ['issues','问题记录','黄叶掉叶与处理结果','i-alert'],
+      ['knowledge','养护知识卡','光照土壤与季节提醒','i-edit'],
+      ['report','养花报告','数量、次数与成长变化','i-chart']
+    ];
+    var html='<div class="more-grid">'+items.map(function(it){
+      return '<button class="more-item" data-nav="'+it[0]+'"><svg aria-hidden="true"><use href="#'+it[3]+'"/></svg><span><b>'+it[1]+'</b><small>'+it[2]+'</small></span></button>';
+    }).join('')+'</div>'
+    +'<div class="more-foot"><button class="btn btn-sm" id="more-export">导出备份</button>'
+    +(installEvent?'<button class="btn btn-sm btn-primary" id="more-install">安装到主屏幕</button>':'')
+    +'<button class="btn btn-sm" id="more-add">添加植物</button></div>'
+    +'<p class="install-note">'+(installEvent?'点「安装到主屏幕」后，会像 App 一样全屏打开，断网也能用。':'想装到桌面：iPhone 用 Safari 分享 →「添加到主屏幕」；安卓用 Chrome 菜单 →「安装应用 / 添加到主屏幕」。')+'</p>';
+    openModal('更多功能',html);
+    var mi=$('#more-install');
+    if(mi) mi.addEventListener('click',function(){ if(installEvent){ installEvent.prompt(); installEvent=null; closeModal(); } });
+    var me=$('#more-export'); if(me) me.addEventListener('click',function(){ exportData(); });
+    var ma=$('#more-add'); if(ma) ma.addEventListener('click',function(){ closeModal(); openForm('plant'); });
+  }
+  function toast(msg){
+    var t=$('#toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._timer); t._timer=setTimeout(function(){ t.classList.remove('show'); },2400);
+  }
+  function arm(btn, fn){
+    if(btn.getAttribute('data-armed')==='1'){ btn.removeAttribute('data-armed'); fn(); return; }
+    btn.setAttribute('data-armed','1');
+    var old=btn.textContent; btn.textContent='再点一次确认';
+    btn._t=setTimeout(function(){ if(btn.isConnected){ btn.removeAttribute('data-armed'); btn.textContent=old; } },3000);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var t=e.target, el;
+    if((el=t.closest('[data-nav]'))){ e.preventDefault(); if($('#modal').classList.contains('open')) closeModal(); switchView(el.getAttribute('data-nav')); return; }
+    if((el=t.closest('[data-more]'))){ e.preventDefault(); openMore(); return; }
+    if((el=t.closest('[data-open]'))){ e.preventDefault(); openDrawer(el.getAttribute('data-open')); return; }
+    if((el=t.closest('[data-water]'))){ e.preventDefault(); waterPlant(el.getAttribute('data-water')); return; }
+    if((el=t.closest('[data-postpone]'))){ e.preventDefault(); postponePlant(el.getAttribute('data-postpone')); return; }
+    if((el=t.closest('[data-done]'))){ e.preventDefault(); completeTask(el.getAttribute('data-done')); return; }
+    if((el=t.closest('[data-quick]'))){ e.preventDefault(); quickCare(el.getAttribute('data-quick'), el.getAttribute('data-type')); return; }
+    if((el=t.closest('[data-add]'))){ e.preventDefault(); openForm(el.getAttribute('data-add')); return; }
+    if((el=t.closest('[data-edit-plant]'))){ e.preventDefault(); openForm('plant', plantById(el.getAttribute('data-edit-plant'))); return; }
+    if((el=t.closest('[data-edit-health]'))){ e.preventDefault(); openForm('health', state.health.filter(function(x){ return x.id===el.getAttribute('data-edit-health'); })[0]); return; }
+    if((el=t.closest('[data-edit-growth]'))){ e.preventDefault(); openForm('growth', state.growth.filter(function(x){ return x.id===el.getAttribute('data-edit-growth'); })[0]); return; }
+    if((el=t.closest('[data-edit-problem]'))){ e.preventDefault(); openForm('problem', state.problems.filter(function(x){ return x.id===el.getAttribute('data-edit-problem'); })[0]); return; }
+    if((el=t.closest('[data-edit-kb]'))){ e.preventDefault(); openForm('knowledge', state.knowledge.filter(function(x){ return x.id===el.getAttribute('data-edit-kb'); })[0]); return; }
+    if((el=t.closest('[data-del-plant]'))){ e.preventDefault(); arm(el,function(){ deletePlant(el.getAttribute('data-del-plant')); }); return; }
+    if((el=t.closest('[data-del-health]'))){ e.preventDefault(); arm(el,function(){ state.health=state.health.filter(function(x){ return x.id!==el.getAttribute('data-del-health'); }); save(); renderAll(); toast('观察记录已删除'); }); return; }
+    if((el=t.closest('[data-del-growth]'))){ e.preventDefault(); arm(el,function(){ state.growth=state.growth.filter(function(x){ return x.id!==el.getAttribute('data-del-growth'); }); save(); renderAll(); toast('成长记录已删除'); }); return; }
+    if((el=t.closest('[data-del-problem]'))){ e.preventDefault(); arm(el,function(){ state.problems=state.problems.filter(function(x){ return x.id!==el.getAttribute('data-del-problem'); }); save(); renderAll(); toast('问题记录已删除'); }); return; }
+    if((el=t.closest('[data-del-kb]'))){ e.preventDefault(); arm(el,function(){ state.knowledge=state.knowledge.filter(function(x){ return x.id!==el.getAttribute('data-del-kb'); }); save(); renderAll(); toast('知识卡已删除'); }); return; }
+    if((el=t.closest('[data-del-task]'))){ e.preventDefault(); state.tasks=state.tasks.filter(function(x){ return x.id!==el.getAttribute('data-del-task'); }); save(); renderAll(); toast('任务已删除'); return; }
+    if((el=t.closest('[data-resolve]'))){
+      e.preventDefault();
+      var pr=state.problems.filter(function(x){ return x.id===el.getAttribute('data-resolve'); })[0];
+      if(pr){ pr.status='已解决'; save(); renderAll(); toast('已标记为解决'); }
+      return;
+    }
+    if((el=t.closest('[data-save-note]'))){
+      e.preventDefault();
+      var p=plantById(el.getAttribute('data-save-note')), ta=$('#pf-note');
+      if(p&&ta){ p.note=ta.value.trim(); save(); toast('备注已保存'); }
+      return;
+    }
+    if((el=t.closest('[data-room]'))){ ui.room=el.getAttribute('data-room'); renderGarden(); return; }
+    if((el=t.closest('[data-clear-garden]'))){ ui.room='all'; ui.q=''; renderGarden(); return; }
+    if((el=t.closest('[data-hlevel]'))){ ui.hLevel=el.getAttribute('data-hlevel'); renderHealth(); return; }
+    if((el=t.closest('[data-ctype]'))){ ui.calType=el.getAttribute('data-ctype'); renderCalendar(); return; }
+    if((el=t.closest('[data-istatus]'))){ ui.issueStatus=el.getAttribute('data-istatus'); renderIssues(); return; }
+    if((el=t.closest('[data-kbplant]'))){ ui.kbPlant=el.getAttribute('data-kbplant'); renderKnowledge(); return; }
+    if((el=t.closest('[data-day]'))){ ui.calSel=el.getAttribute('data-day'); renderCalendar(); return; }
+    if((el=t.closest('[data-cal-nav]'))){
+      var parts=ui.calMonth.split('-'), y=+parts[0], m=+parts[1]+parseInt(el.getAttribute('data-cal-nav'),10);
+      if(m<1){ m=12; y--; } if(m>12){ m=1; y++; }
+      ui.calMonth=y+'-'+pad(m);
+      renderCalendar(); return;
+    }
+    if((el=t.closest('[data-photo-clear]'))){ e.preventDefault(); pendingPhoto=null; var pv=$('#photo-preview'); if(pv) pv.textContent='点右侧选择照片'; el.remove(); return; }
+    if((el=t.closest('[data-close]'))){ e.preventDefault(); closeModal(); return; }
+    if(t.id==='close-modal'||t.closest('#close-modal')){ closeModal(); return; }
+    if(t.id==='close-drawer'||t.closest('#close-drawer')){ closeDrawer(); return; }
+    if(t.id==='confirm-import'||t.closest('#confirm-import')){
+      if(window.__pending){
+        state=normalizeState(window.__pending); window.__pending=null;
+        save(); closeModal(); renderAll(); toast('备份已导入');
+      }
+      return;
+    }
+    if(t.id==='modal'){ closeModal(); return; }
+  });
+
+  document.addEventListener('change', function(e){
+    var t=e.target, id=t.id;
+    if(t.matches('[data-task]')){ completeTask(t.getAttribute('data-task')); return; }
+    if(t.matches('[data-photo]')){
+      var f=t.files&&t.files[0]; if(!f) return;
+      readImage(f,function(url){
+        pendingPhoto=url;
+        var pv=$('#photo-preview');
+        if(pv){ pv.innerHTML='<img src="'+url+'" alt="已选照片">'; }
+        if(!$('#modal-body [data-photo-clear]')){
+          var tools=$('#modal-body .photo-tools');
+          if(tools){ var b=document.createElement('button'); b.type='button'; b.className='link-btn'; b.setAttribute('data-photo-clear',''); b.textContent='移除照片'; tools.insertBefore(b, tools.lastElementChild); }
+        }
+      });
+      return;
+    }
+    if(id==='h-plant'){ ui.hPlant=t.value; renderHealth(); return; }
+    if(id==='d-plant'){ ui.dPlant=t.value; renderDiary(); return; }
+    if(id==='c-plant'){ ui.calPlant=t.value; renderCalendar(); return; }
+    if(id==='i-plant'){ ui.iPlant=t.value; renderIssues(); return; }
+  });
+
+  document.addEventListener('input', function(e){
+    if(e.target.id==='garden-q'){ ui.q=e.target.value; renderGardenList(); }
+    if(e.target.id==='kb-q'){ ui.kbq=e.target.value; renderKbList(); }
+  });
+
+  document.addEventListener('submit', function(e){
+    var f=e.target;
+    if(!f.hasAttribute || !f.hasAttribute('data-kind')) return;
+    e.preventDefault();
+    handleForm(f.getAttribute('data-kind'), f);
+  });
+
+  $('#scrim').addEventListener('click', closeDrawer);
+  $('#btn-add-plant').addEventListener('click', function(){ openForm('plant'); });
+  $('#btn-export').addEventListener('click', exportData);
+  $('#btn-export-2').addEventListener('click', exportData);
+  $('#btn-import').addEventListener('click', function(){ $('#import-file').click(); });
+  $('#import-file').addEventListener('change', function(){ if(this.files&&this.files[0]) importFile(this.files[0]); this.value=''; });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      if($('#modal').classList.contains('open')) closeModal();
+      else if($('#drawer').classList.contains('open')) closeDrawer();
+    }
+  });
+
+  renderAll();
+  if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>
